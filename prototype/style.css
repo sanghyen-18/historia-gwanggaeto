@@ -577,54 +577,44 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .cell .flag{width:16px;height:16px;top:15px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .board{gap:5px}
 
-/* ---------- 아바타 · 인생네컷 ---------- */
-.avsvg{display:block;width:100%;height:100%}
-.avc{display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--silla);background:#fff4cf}
-.avc.lg{width:44px;height:44px}
-.cutc{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#efe3c8,#e2cfa6);box-shadow:0 3px 8px rgba(0,0,0,.14)}
-.cutc .cf{position:absolute;inset:0 22% 0 0;background:center 18%/cover}
-.cutc .ca{position:absolute;right:0;bottom:0;width:50%;height:60%;background:linear-gradient(180deg,#fff4cf,#ffe9a6);border-top-left-radius:14px;box-shadow:-2px -2px 0 2px rgba(255,255,255,.85)}
-.cutc .ca svg{width:100%;height:100%}
-.cuts .cutc,.paper .cuts6 .cutc{aspect-ratio:3/4}
-.posewrap{display:grid;grid-template-columns:1fr 160px;gap:28px;margin-top:18px;align-items:start}
+.posewrap{display:grid;grid-template-columns:1fr 230px;gap:28px;margin-top:18px;align-items:start}
 .poses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.pz{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 10px;border-radius:16px;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:.2s}
-.pz span{width:64px;height:64px;display:block}
+.pz{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:16px;border:1.5px solid var(--line);font-size:13px;font-weight:700;transition:.2s}
+.pz .pe{font-size:34px;line-height:1}
 .pz.on{border-color:var(--ink);background:var(--soft);box-shadow:0 0 0 3px rgba(22,25,31,.08)}
 .figrow{display:flex;align-items:center;gap:10px}
 .fg{width:46px;height:46px;border-radius:50%;background:center/cover;border:2.5px solid transparent}
 .fg.on{border-color:var(--silla)}
 .fg.lock{filter:grayscale(1);opacity:.35}
-.strip{background:#16191f;padding:10px 10px 4px;border-radius:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow2);position:relative;transform:rotate(2deg)}
-.strip .cutc{aspect-ratio:4/3;border-radius:6px;box-shadow:none}
-.strip .cutc .ca{width:50%;height:78%}
-.strip .cap4{color:#fff;font-size:11px;font-weight:700;text-align:center;padding:4px 0 6px}
-.strip:not(.shot) .cutc{filter:brightness(.35) grayscale(.6)}
-.strip.shot .cutc{animation:pop .45s var(--spring) both}
-.strip.shot .sc1{animation-delay:.15s}.strip.shot .sc2{animation-delay:.3s}.strip.shot .sc3{animation-delay:.45s}
-.strip.flash::after{content:"";position:absolute;inset:-40px;background:#fff;border-radius:20px;animation:flash .6s ease both;pointer-events:none}
+.shotbox{position:relative;min-height:300px;border-radius:16px;background:#16191f;display:grid;place-items:center;overflow:visible}
+.shotbox .ready{color:#fff;text-align:center;font-weight:800;line-height:1.6;font-size:15px;opacity:.75}
+.shotbox .cutflip{display:none;margin:0}
+.shotbox .cutflip .cd{width:210px}
+.shotbox.shot{background:none}
+.shotbox.shot .ready{display:none}
+.shotbox.shot .cutflip{display:flex}
+.shotbox.flash::after{content:"";position:absolute;inset:-40px;background:#fff;border-radius:20px;animation:flash .6s ease both;pointer-events:none}
 @keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.cprev .cutimg{border-radius:12px;overflow:hidden;box-shadow:var(--shadow2);transform:rotate(-2deg);background:#111}
+.cprev .cutimg img{width:100%;display:block}
 
-/* 아바타 말 (보드게임) */
-.token.avt{width:48px;height:48px;margin:-24px 0 0 -24px;border-width:3px;overflow:hidden;background:#fff4cf;padding:0}
-.token.avt svg{width:100%;height:100%}
-.team .ms{display:flex;margin-top:10px}
-.team .ms .avc{width:26px;height:26px;margin-right:-6px;box-shadow:0 0 0 2px #fff}
-.mem div .avc{width:32px;height:32px;box-shadow:0 0 0 2px #fff}
-
-/* 0차시 아바타 만들기 */
-.avmake{display:grid;grid-template-columns:420px 1fr;gap:28px;margin-top:24px}
-.avprev{border-radius:28px;background:linear-gradient(180deg,#fff7dc,#ffeebd);padding:28px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.avprev .big{width:300px;height:300px}
-.avprev .nick{font-size:22px;font-weight:900}
-.avopt{display:flex;flex-direction:column;gap:18px}
+.avmake{display:grid;grid-template-columns:400px 1fr;gap:28px;margin-top:24px}
+.avprev{border-radius:28px;background:#f6efe1;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.avprev .frame{width:300px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.avprev .frame img{width:100%;height:100%;object-fit:cover}
+.avprev .frame img.pop{animation:pop .45s var(--spring) both}
+.avprev .nick{font-size:22px;font-weight:900;margin-top:6px}
+.avopt{display:flex;flex-direction:column;gap:22px}
 .avopt .grp b{display:block;font-size:14px;margin-bottom:10px}
-.sw{display:flex;gap:10px;flex-wrap:wrap}
-.sw button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:.2s}
-.sw button.on{box-shadow:0 0 0 2.5px var(--ink)}
-.chipset{display:flex;gap:8px;flex-wrap:wrap}
-.chipset button{padding:9px 16px;border-radius:12px;border:1.5px solid var(--line);font-size:13px;font-weight:700}
-.chipset button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chars button{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line);font-size:15px;font-weight:800;transition:.2s}
+.chars button img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 30%}
+.chars button.on{border-color:var(--ink);background:var(--soft);box-shadow:0 0 0 3px rgba(22,25,31,.08)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pgrid button{border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#f6efe1;font-size:13px;font-weight:700;transition:.2s;animation:pop .4s var(--spring) both}
+.pgrid button img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 25%;display:block}
+.pgrid button span{display:block;padding:8px 0}
+.pgrid button.on{border-color:var(--ink);box-shadow:0 0 0 3px rgba(22,25,31,.1)}
 .nkin{height:48px;border-radius:12px;border:1.5px solid var(--line);padding:0 16px;font-size:15px;font-weight:700;width:100%}
 
 /* 홈 기능 소개 */
@@ -662,7 +652,7 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 /* 게시물 작성 */
 .compose{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:22px}
 .cprev{border-radius:22px;border:1px solid var(--line);overflow:hidden}
-.cprev .canvas{position:relative;overflow:hidden;background:#f7f5ef;padding:26px 30px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.cprev .canvas{position:relative;overflow:hidden;background:#f7f5ef;padding:26px 30px;display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center}
 .cprev .canvas .strip{transform:rotate(-2deg);margin:-6px 0}
 .cprev .canvas .strip .cutc{aspect-ratio:5/4}
 .cprev .story{border-radius:14px;overflow:hidden;position:relative;height:320px;background:center/cover}
