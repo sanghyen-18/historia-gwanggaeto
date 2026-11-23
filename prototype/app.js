@@ -16,18 +16,56 @@ const header = (on) => `
   <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
-    <div class="me"><img src="${IMG}cut1.jpg" alt="">하늘</div>
+    <div class="me">${av('하늘')}하늘</div>
   </div>
 </header>`;
 const theader = (on) => `
 <header class="hd teacher">
   <a class="logo" href="#T-01"><img src="${IMG}logo.png" alt="Historia" style="display:inline;height:26px"><span class="tbadge">교사용</span></a>
-  <nav>${[['dash', '수업 현황', 'T-01'], ['fb', '자기성찰 피드백', 'T-02'], ['q', '1:1 질문', 'T-01'], ['b', '게시판 관리', 'P-01']].map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
-  <div class="right"><span>3학년 2반 · 6차시 실시간 수업</span><div class="me"><img src="${IMG}guide-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
+  <nav>${[['dash', '학습 통계', 'T-01'], ['stu', '학생별 현황', 'T-02'], ['fb', '자기성찰 피드백', 'T-03'], ['b', '게시판 관리', 'P-01']].map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
+  <div class="right"><span>3학년 2반 · 24명</span><div class="me"><img src="${IMG}guide-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
 </header>`;
 const fab = () => `<button class="fab" onclick="location.hash='C-01'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>AI 챗봇</button>`;
 const ph = (name, cls = '') => `<div class="ph-person ${cls}"><span class="lb">${name} 일러스트 자리</span><svg viewBox="0 0 120 120"><path fill="#9c8656" d="M60 18l7 10 9-8 2 12H42l2-12 9 8z"/><circle cx="60" cy="48" r="16" fill="#9c8656"/><path fill="#9c8656" d="M22 120c2-28 18-44 38-44s36 16 38 44z"/></svg></div>`;
 const guideAv = `${IMG}guide-face.jpg`;
+/* ---------- 아바타 (0차시에 만든 캐릭터) ---------- */
+const ME = { skin: '#F5D2B5', hair: '#2a211c', style: 'short', outfit: '#F2B705', acc: 'band' };
+const MATES = {
+  하늘: ME, 별빛: { skin: '#F3CDB0', hair: '#5a3a28', style: 'long', outfit: '#4f8fd6' }, 도윤: { skin: '#E8B993', hair: '#1c1c1c', style: 'topknot', outfit: '#2d4a3e' },
+  서아: { skin: '#F6D7BE', hair: '#3a2a20', style: 'braid', outfit: '#e5484d' }, 지호: { skin: '#E3B48C', hair: '#222', style: 'short', outfit: '#8b5cf6' },
+  민준: { skin: '#F1C9A5', hair: '#4a3426', style: 'short', outfit: '#12a594', acc: 'gat' }, 바람: { skin: '#EBC09B', hair: '#2b2b2b', style: 'topknot', outfit: '#4caf7a' },
+  새벽: { skin: '#F5D2B5', hair: '#6b4a32', style: 'long', outfit: '#d9534f' }, 구름: { skin: '#E9BE98', hair: '#1f1f1f', style: 'braid', outfit: '#4f8fd6' },
+  은솔: { skin: '#F3CDB0', hair: '#2a211c', style: 'long', outfit: '#8b5cf6', acc: 'band' }, 다온: { skin: '#E8B993', hair: '#3a2a20', style: 'topknot', outfit: '#F2B705' }, 루리: { skin: '#F6D7BE', hair: '#5a3a28', style: 'braid', outfit: '#12a594' },
+  하람: { skin: '#EBC09B', hair: '#1c1c1c', style: 'short', outfit: '#2b3a67', acc: 'gat' }, 소율: { skin: '#F5D2B5', hair: '#2a211c', style: 'long', outfit: '#e5484d' }, 태오: { skin: '#E3B48C', hair: '#3a2a20', style: 'topknot', outfit: '#8b5cf6' } };
+function avatar(o = ME, { bg = null, pose = null } = {}) {
+  const { skin, hair, style = 'short', outfit, acc } = o;
+  const arm = (d) => `<path d="${d}" stroke="${outfit}" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+  const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="${skin}"/>`;
+  let arms = '';
+  if (pose === 'v') arms = arm('M70 76 Q84 62 82 40') + hand(82, 38) + `<path d="M79 33 l-3 -9 M84 33 l3 -9" stroke="${skin}" stroke-width="3" stroke-linecap="round"/>`;
+  if (pose === 'cheer') arms = arm('M30 76 Q16 60 18 34') + arm('M70 76 Q84 60 82 34') + hand(18, 32) + hand(82, 32);
+  if (pose === 'heart') arms = arm('M30 76 Q12 44 34 18 Q44 8 50 18') + arm('M70 76 Q88 44 66 18 Q56 8 50 18');
+  if (pose === 'salute') arms = arm('M70 76 Q82 56 66 40') + hand(65, 38);
+  const hairBack = style === 'long' ? `<path d="M27 42 Q24 70 33 74 L67 74 Q76 70 73 42 Z" fill="${hair}"/>` : style === 'braid' ? `<path d="M68 48 Q78 64 70 80" stroke="${hair}" stroke-width="7" stroke-linecap="round" fill="none"/>` : '';
+  const top = style === 'topknot' ? `<circle cx="50" cy="16" r="7" fill="${hair}"/>` : '';
+  const band = acc === 'band' ? `<path d="M28 35 Q50 26 72 35" stroke="#e5484d" stroke-width="4" fill="none"/>` : '';
+  const gat = acc === 'gat' ? `<ellipse cx="50" cy="24" rx="30" ry="5" fill="#1b1b1b"/><rect x="38" y="10" width="24" height="14" rx="5" fill="#1b1b1b"/>` : '';
+  return `<svg viewBox="0 0 100 100" class="avsvg">${bg ? `<circle cx="50" cy="50" r="50" fill="${bg}"/>` : ''}${hairBack}
+    <path d="M17 104 C19 80 33 70 50 70 C67 70 81 80 83 104Z" fill="${outfit}"/>
+    <path d="M41 70 L50 86 L59 70" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M51 86 l7 9 M51 86 l2 11" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>
+    <rect x="45" y="60" width="10" height="11" rx="3" fill="${skin}"/>
+    <circle cx="50" cy="44" r="21" fill="${skin}"/>
+    <path d="M28 42 C27 22 73 22 72 42 C69 32 60 28 50 30 C40 28 31 32 28 42Z" fill="${hair}"/>${top}${band}${gat}
+    <circle cx="42" cy="46" r="2.6" fill="#2a2a2a"/><circle cx="58" cy="46" r="2.6" fill="#2a2a2a"/>
+    <circle cx="37" cy="52" r="3.4" fill="#f4a3a3" opacity=".55"/><circle cx="63" cy="52" r="3.4" fill="#f4a3a3" opacity=".55"/>
+    <path d="M44 53 Q50 58 56 53" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>${arms}</svg>`;
+}
+const av = (name, cls = 'avc', bg = '#fff4cf') => `<span class="${cls}">${avatar(MATES[name] || ME, { bg })}</span>`;
+/* 인생네컷: 역사 인물 + 내 아바타 */
+const FIG = ['gwanggaeto', 'geunchogo', 'yeongaesomun', 'gyebaek', 'kimchunchu', 'munmu'];
+const cutCard = (fig, pose = 'v', cls = '') => `<div class="cutc ${cls}"><div class="cf" style="background-image:url(${IMG}${fig}.jpg)"></div><div class="ca">${avatar(ME, { pose })}</div></div>`;
+
 let HQ = new URLSearchParams(location.search);
 const qp = (k) => HQ.get(k);
 
@@ -54,13 +92,13 @@ function mapSVG({ gates = GATES, own = 'all', fillAnim = [], labels = true, vb =
 }
 const mapPanel = (extra = {}) => {
   const n = extra.n ?? 21, cuts = extra.cuts ?? 5;
-  const cutImgs = ['cut1', 'cut2', 'cut3', 'cut1', 'cut2', 'cut3'];
+  const cutImgs = FIG;
   return `<aside class="panel">
     <div class="pcard sel a-up"><div class="lb">선택한 나라</div><div class="big" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:14px;height:14px;color:var(--silla)"></span>신라</div><div class="lb" style="margin-top:4px">1차시에 경주에서 출발했어요</div></div>
     <div class="pcard a-up d1"><div class="lb">정복한 지역</div><div class="big">${n} <small>/ 24</small></div><div class="pbar"><i style="width:${n / 24 * 100}%"></i></div><div class="lb" style="margin-top:8px;display:flex;gap:12px"><span>● 정복</span><span>○ 미정복</span><span style="color:#8a6500">★ 통일 관문</span></div></div>
     <div class="pcard a-up d2"><div class="grid2"><div><div class="lb">정답률(첫 시도)</div><div class="big" style="font-size:24px">85%</div></div><div><div class="lb">학급 순위 🔒</div><div class="big" style="font-size:24px">3위 <small style="font-size:14px">/ 24명</small></div></div></div><div class="lb" style="margin-top:6px">순위는 나만 볼 수 있어요 · 상위 5명만 공개</div></div>
     <div class="pcard a-up d3"><div style="display:flex;justify-content:space-between" class="lb"><span>모은 인생네컷</span><b style="color:var(--ink)">${cuts} / 6</b></div>
-      <div class="cuts">${cutImgs.map((c, i) => i < cuts ? `<div style="background-image:url(${IMG}${c}.jpg)"></div>` : `<div class="empty">통일 관문을<br>정복하면<br>열려요</div>`).join('')}</div></div>
+      <div class="cuts">${cutImgs.map((c, i) => i < cuts ? cutCard(c, ['v', 'cheer', 'heart', 'salute', 'v', 'v'][i]) : `<div class="empty">통일 관문을<br>정복하면<br>열려요</div>`).join('')}</div></div>
   </aside>`;
 };
 
@@ -68,6 +106,12 @@ const mapPanel = (extra = {}) => {
 const S = {};
 
 /* 01 홈 히어로 */
+const FEATS = [
+  ['01 · 대화형 스토리', '역사 인물과 직접 대화해요', '김춘추, 계백, 연개소문을 만나 선택지를 고르면 이야기가 갈라져요. 틀린 선택을 하면 시간 안내인이 역사가 바뀌려 한다고 알려 줘요.', ['나라 하나를 골라 끝까지', '선택형 대화', '즉시 피드백'], 'l04'],
+  ['02 · 땅따먹기 복습 지도', '퀴즈를 맞히면 내 나라가 넓어져요', '1차시에 고른 나라로 지도를 칠해요. 통일 관문을 정복하면 내 아바타가 포즈를 골라 역사 인물과 인생네컷을 찍어요.', ['퀴즈 24지역', '통일 관문 3곳', '인생네컷 포즈 선택'], 'm03'],
+  ['03 · 팀 대항 보드게임', '실시간 수업에서 팀과 함께 굴려요', '0차시에 만든 내 아바타가 말이 되어 판 위를 달려요. 실시간 쌍방향 수업이 시작되면 열리고, 땅마다 퀴즈를 맞혀 차지해요.', ['아바타 말', '팀 마이크·채팅', '수업 시작 시 열림'], 'b02'],
+  ['04 · 게시판', '인생네컷과 스토리 장면을 꾸며 올려요'.replace(' 올려요', '요'), '모은 인생네컷과 스토리 캡처를 불러와 이모지 스티커로 꾸미고, 해시태그를 달아 친구들과 나눠요.', ['인생네컷 연동', '스토리 캡처', '이모지 스티커'], 'p02']
+];
 S['H-01'] = {
   nav: '', html: () => `${header('')}
   <section class="hero" id="hero"><div class="stick">
@@ -82,8 +126,16 @@ S['H-01'] = {
     <div class="cta"><a class="btn" href="#H-02">여행 시작하기 →</a></div>
     <div class="hint">SCROLL<i></i></div>
     <div class="bar" id="hbar"></div>
-  </div></section>`,
+  </div></section>
+  <section class="feat" id="feat">
+    <div class="fh"><small>HISTORIA에서 할 수 있는 것</small><h2>삼국 시대를 읽지 말고,<br>직접 겪어 보세요.</h2></div>
+    ${FEATS.map(([no, t, d, tags, clip], i) => `<div class="frow ${i % 2 ? 'rev' : ''}"><div class="fv"><video data-src="assets/clips/${clip}.mp4" poster="assets/clips/${clip}.jpg" muted loop playsinline></video></div><div class="ft"><div class="no">${no}</div><h3>${t}</h3><p>${d}</p><div class="tg">${tags.map((x) => `<span>${x}</span>`).join('')}</div></div></div>`).join('')}
+    <div class="fend"><a class="btn" href="#A-01">0차시 · 내 아바타 만들고 출발하기 →</a></div>
+  </section>`,
   init() {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('in'); const vd = e.target.querySelector('video'); if (vd && !CAP) { if (!vd.src) vd.src = vd.dataset.src; vd.play().catch(() => {}); } }), { threshold: .25 });
+    $$('.frow').forEach((r) => io.observe(r));
+    if (qp('f') != null) { $$('.frow').forEach((r) => r.classList.add('in')); setTimeout(() => { $('#feat').scrollIntoView(); }, 50); }
     const v = $('#hv'), hero = $('#hero');
     // 영상 전체를 Blob으로 받아 두면 서버가 Range 요청을 지원하지 않아도 스크롤 탐색이 부드러워요
     fetch('assets/hero-720.mp4').then((r) => r.ok ? r : fetch('../assets/hero-720.mp4')).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = 'assets/hero-720.mp4'; });
@@ -109,7 +161,38 @@ S['H-01'] = {
   }
 };
 
+/* 00 아바타 만들기 (0차시) */
+const AVOPT = { skin: ['#F5D2B5', '#EBC09B', '#E3B48C', '#C98F65'], style: [['short', '짧은 머리'], ['long', '긴 머리'], ['topknot', '상투'], ['braid', '땋은 머리']], hair: ['#2a211c', '#5a3a28', '#1c1c1c', '#7a5230'], outfit: ['#F2B705', '#e5484d', '#4f8fd6', '#12a594', '#8b5cf6', '#2d4a3e'], acc: [['', '없음'], ['band', '머리띠'], ['gat', '갓']] };
+S['A-01'] = {
+  html: () => `${header('')}<div class="page">
+    <div class="a-up"><span class="pill dark">0차시 · 오리엔테이션 · 10월 19일</span></div>
+    <h1 class="h1 a-up d1" style="margin-top:12px">시간 여행에 함께할 내 아바타를 만들어요</h1>
+    <p class="sub a-up d2">실명과 얼굴 사진 대신 이 아바타가 보드게임 말, 인생네컷, 게시판 프로필이 돼요.</p>
+    <div class="avmake">
+      <div class="avprev a-up d2"><div class="big" id="avbig">${avatar(ME, { bg: '#fff' })}</div><div class="nick" id="avnk">하늘</div>
+        <div style="display:flex;gap:10px">${['v', 'cheer', 'heart'].map((k) => `<span style="width:64px;height:64px;display:block;border-radius:50%;overflow:hidden;background:#fff" class="avpose" data-p="${k}">${avatar(ME, { pose: k })}</span>`).join('')}</div>
+        <small class="muted">인생네컷에서 쓰일 포즈 미리보기</small></div>
+      <div class="card avopt a-up d3" style="padding:24px">
+        <div class="grp"><b>피부색</b><div class="sw" data-k="skin">${AVOPT.skin.map((c, i) => `<button class="${i === 0 ? 'on' : ''}" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div>
+        <div class="grp"><b>머리 모양</b><div class="chipset" data-k="style">${AVOPT.style.map(([v, t], i) => `<button class="${i === 0 ? 'on' : ''}" data-v="${v}">${t}</button>`).join('')}</div></div>
+        <div class="grp"><b>머리색</b><div class="sw" data-k="hair">${AVOPT.hair.map((c, i) => `<button class="${i === 0 ? 'on' : ''}" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div>
+        <div class="grp"><b>한복 색</b><div class="sw" data-k="outfit">${AVOPT.outfit.map((c, i) => `<button class="${i === 0 ? 'on' : ''}" data-v="${c}" style="background:${c}"></button>`).join('')}</div></div>
+        <div class="grp"><b>소품</b><div class="chipset" data-k="acc">${AVOPT.acc.map(([v, t], i) => `<button class="${i === 1 ? 'on' : ''}" data-v="${v}">${t}</button>`).join('')}</div></div>
+        <div class="grp"><b>닉네임 <small class="muted" style="font-weight:500">실명은 쓸 수 없어요</small></b><input class="nkin" id="nk" value="하늘" maxlength="8"></div>
+        <a class="btn" href="#H-02" style="margin-top:4px">이 아바타로 여행 시작하기 →</a>
+      </div>
+    </div></div>${fab()}`,
+  init() {
+    const st = { ...ME };
+    const draw = () => { $('#avbig').innerHTML = avatar(st, { bg: '#fff' }); $$('.avpose').forEach((e) => { e.innerHTML = avatar(st, { pose: e.dataset.p }); }); };
+    $$('.avopt [data-k]').forEach((g) => $$('button', g).forEach((b) => b.onclick = () => { $$('button', g).forEach((x) => x.classList.toggle('on', x === b)); st[g.dataset.k] = b.dataset.v; draw(); }));
+    $('#nk').oninput = (e) => { $('#avnk').textContent = e.target.value || '닉네임'; };
+    window.__demoAvatar = async () => { for (const [k, i] of [['style', 1], ['hair', 1], ['outfit', 2], ['style', 3], ['outfit', 0], ['style', 0], ['hair', 0]]) { $$(`.avopt [data-k="${k}"] button`)[i].click(); await wait(550); } };
+  }
+};
+
 /* 02 오늘의 학습 */
+const WEEKS = [['0차시', '아바타 만들기', '10/19', '완료', ''], ['1차시', '삼국과 가야의 형성', '10/26', '완료', ''], ['2차시', '중앙 집권 체제의 정비', '11/2', '완료', ''], ['3차시', '백제·고구려의 세력 확대', '11/9', '지각 제출', 'late'], ['4차시', '새로운 강자 신라', '11/16', '완료', ''], ['5차시', '수·당과 고구려', '11/23', '완료', ''], ['6차시', '삼국 통일의 과정', '11/30', '오늘 · 실시간', 'now']];
 S['H-02'] = {
   html: () => `${header('')}
   <div class="page">
@@ -125,20 +208,22 @@ S['H-02'] = {
         <div class="steps">
           <div class="step"><span class="n">1</span><b>대화형 스토리</b><small>학습공간 · 10분</small></div>
           <div class="step lock"><span class="n">2</span><b>땅따먹기</b><small>스토리 후 열림 · 5분</small></div>
-          <div class="step lock"><span class="n">3</span><b>보드게임</b><small>선생님이 열어 줌 · 40분</small></div>
+          <div class="step lock"><span class="n">3</span><b>보드게임</b><small>수업 시작 시 열림 · 40분</small></div>
           <div class="step lock"><span class="n">4</span><b>자기성찰</b><small>마무리 · 5분</small></div>
         </div>
         <a class="btn" href="#L-01" style="margin-top:24px;background:#fff;color:var(--ink)">오늘의 이야기 시작하기 →</a>
       </div>
       <div class="notice card a-up d3">
         <b style="font-size:16px">수업 전에 확인해요</b>
-        <div class="row"><span class="ic">🎲</span><div><b>보드게임은 선생님이 열어 줘요</b><br><span class="muted">수업 중 정해진 시각에 모든 팀이 함께 시작해요.</span></div></div>
+        <div class="row"><span class="ic">🎲</span><div><b>보드게임은 실시간 수업이 시작되면 열려요</b><br><span class="muted">그 전에는 잠겨 있고, 모든 팀이 함께 시작해요.</span></div></div>
         <div class="row"><span class="ic">🔒</span><div><b>땅따먹기 순위는 상위 5명만 공개돼요</b><br><span class="muted">내 순위는 나와 선생님만 볼 수 있어요.</span></div></div>
         <div class="row"><span class="ic">💬</span><div><b>궁금하면 언제든 AI 챗봇에게</b><br><span class="muted">답이 부족하면 선생님께 바로 물어볼 수 있어요.</span></div></div>
       </div>
     </div>
-    <div class="menus">
-      ${[['학습공간', '인물과 대화하며 사건 익히기', 'palace'], ['땅따먹기', '퀴즈로 내 나라 영토 넓히기', 'hwangsan'], ['보드게임', '팀 대항 삼국 부루마블', 'gwanggaeto'], ['게시판', '인생네컷과 후기 나누기', 'cut2'], ['도감', '인물·사건·유물 다시 보기', 'stele']].map(([t, d, im], i) => `<a class="menu a-up d${i + 3}" href="#${['L-01', 'M-01', 'B-01', 'P-01', 'D-01'][i]}" style="text-decoration:none;color:inherit"><div class="th" style="background-image:url(${IMG}${im}.jpg)"></div><div class="tx"><b>${t}</b><p>${d}</p></div></a>`).join('')}
+    <div class="weeks a-up d4">
+      <div class="wh"><b style="font-size:16px">나의 차시 일정</b><span class="muted" style="font-size:12px">주 1차시 권장 · 기간이 지나도 학습할 수 있어요 (지각 제출로 기록)</span></div>
+      <div class="wk">${WEEKS.map(([n, t, d, st, c]) => `<div class="${c}"><small>${n} · ${d}</small><b>${t}</b><span class="s">${st}</span></div>`).join('')}</div>
+    </div>
     </div>
   </div>${fab()}`
 };
@@ -150,7 +235,7 @@ S['L-01'] = {
     <div class="a-up"><span class="pill dark">6차시 · 삼국 통일의 순간들 (마지막 여행)</span></div>
     <h1 class="h1 a-up d1" style="margin-top:12px">어떤 이야기를 시작할까요?</h1>
     <p class="sub a-up d2">시간 여행자가 되어 삼국 통일의 순간을 지켜 주세요.</p>
-    <p class="sub a-up d2" style="margin-top:10px;color:var(--ink2);font-weight:600">ⓘ 한 편을 골라 끝까지 진행해요. 어느 편을 골라도 마지막엔 676년 삼국 통일 장면을 만나요.</p>
+    <p class="sub a-up d2" style="margin-top:10px;color:var(--ink2);font-weight:600">ⓘ 오늘 수업에서는 한 편만 골라 끝까지 진행해요. 다른 나라 이야기는 수업이 끝난 뒤 언제든 열어 볼 수 있어요.</p>
     <div class="stories">
       ${[['goguryeo', '고구려', '흔들리는 고구려', '연개소문과 남생을 만나요', 'yeongaesomun'], ['baekje', '백제', '황산벌의 결사대', '계백과 의자왕을 만나요', 'gyebaek'], ['silla', '신라', '삼국 통일의 길', '김춘추·김유신·문무왕을 만나요', 'kimchunchu']].map(([k, n, t, d, im], i) => `
       <div class="story a-up d${i + 2} ${k === 'silla' ? 'sel' : ''}">
@@ -433,16 +518,35 @@ S['M-04'] = {
 S['M-05'] = { html: () => `${mapBack({ gates: ['사비', '기벌포'], n: 22 })}${orderModal('wrong')}` };
 /* 16 정답 · 인생네컷 */
 S['M-06'] = {
-  html: () => `${header('map')}<div class="page" style="padding-top:16px"><h1 class="h1" style="font-size:26px">내 나라로 삼국을 통일하라!</h1><div class="mapwrap"><div class="mapbox">${mapSVG({ gates: [], fillAnim: ['기벌포'] })}</div>${mapPanel({ n: 24, cuts: 6 })}</div></div><div class="scrim" style="animation-delay:1s"></div>
-  <div class="modal" style="width:520px;text-align:center;animation-delay:1.1s">
-    <span class="pill silla">★ 통일 관문 3/3 정복</span>
-    <h3 style="font-size:26px">통일 관문 '기벌포' 정복!</h3>
-    <p class="q">새 인생네컷을 얻었어요 · 인생네컷 6 / 6 모두 모았어요!</p>
-    <div class="cutflip"><div class="cd" style="animation-delay:1.5s"><img src="${IMG}cut2.jpg" alt="문무왕과 하늘의 인생네컷 그림"><div class="cp">문무왕 × 하늘 · 기벌포에서</div></div></div>
-    <p class="muted" style="font-size:12px;margin-top:12px">인생네컷은 캐릭터 그림으로 만들어요. 실제 사진은 쓰지 않아요.</p>
-    <a class="btn" href="#M-07" style="margin-top:16px;width:100%">지도로 돌아가기</a>
-  </div>`,
-  init() { if (!CAP) setTimeout(() => confetti(60), 1700); }
+  html: () => {
+    const shot = qp('s') === 'shot';
+    const poses = [['v', '브이'], ['cheer', '만세'], ['heart', '하트'], ['salute', '경례']];
+    return `${header('map')}<div class="page" style="padding-top:16px"><h1 class="h1" style="font-size:26px">내 나라로 삼국을 통일하라!</h1><div class="mapwrap"><div class="mapbox">${mapSVG({ gates: [], fillAnim: ['기벌포'] })}</div>${mapPanel({ n: 24, cuts: 5 })}</div></div><div class="scrim" style="animation-delay:1s"></div>
+  <div class="modal pose" style="width:880px;animation-delay:1.1s">
+    <span class="pill silla">★ 통일 관문 3/3 정복 · 인생네컷 6 / 6</span>
+    <h3 style="font-size:24px">통일 관문 '기벌포' 정복! 문무왕과 인생네컷을 찍어요</h3>
+    <div class="posewrap">
+      <div><div class="q" style="margin:0 0 10px">1. 포즈를 골라 주세요</div>
+        <div class="poses">${poses.map(([k, t], n) => `<button class="pz ${n === 0 ? 'on' : ''}" data-p="${k}"><span>${avatar(ME, { pose: k, bg: '#fff4cf' })}</span>${t}</button>`).join('')}</div>
+        <div class="q" style="margin:16px 0 8px">2. 함께 찍을 인물</div>
+        <div class="figrow"><span class="fg on" style="background-image:url(${IMG}munmu.jpg)"></span><span class="fg lock" style="background-image:url(${IMG}kimyusin.jpg)"></span><span class="fg lock" style="background-image:url(${IMG}kimchunchu.jpg)"></span><span class="muted" style="font-size:12px">기벌포에서는 문무왕과 찍어요</span></div>
+        <button class="btn" id="shoot" style="width:100%;margin-top:20px">📸 찰칵! 인생네컷 찍기</button>
+        <p class="muted" style="font-size:12px;margin-top:10px">인생네컷은 0차시에 만든 내 아바타와 역사 인물 그림으로 만들어요. 실제 사진은 쓰지 않아요.</p>
+      </div>
+      <div class="strip ${shot ? 'shot' : ''}" id="strip">${[0, 1, 2, 3].map((n) => cutCard('munmu', 'v', 'sc' + n)).join('')}<div class="cap4">문무왕 × 하늘 · 676 기벌포</div></div>
+    </div>
+    ${shot ? '<a class="btn" href="#M-07" style="width:100%;margin-top:16px">지도로 돌아가기</a>' : ''}
+  </div>`;
+  },
+  init() {
+    const setPose = (k) => { $$('.pz').forEach((b) => b.classList.toggle('on', b.dataset.p === k)); $$('#strip .ca').forEach((c) => { c.innerHTML = avatar(ME, { pose: k }); }); };
+    $$('.pz').forEach((b) => b.onclick = () => setPose(b.dataset.p));
+    $('#shoot').onclick = async () => {
+      const st = $('#strip'); st.classList.remove('shot'); void st.offsetWidth; st.classList.add('flash');
+      await wait(600); st.classList.add('shot'); confetti(60); await wait(1600); location.hash = 'M-07';
+    };
+    window.__demoPose = async () => { for (const k of ['cheer', 'heart', 'v']) { setPose(k); await wait(700); } $('#shoot').click(); };
+  }
 };
 function confetti(n) {
   const c = document.createElement('div'); c.className = 'confetti'; document.body.appendChild(c);
@@ -474,7 +578,7 @@ S['M-08'] = {
       <div class="paper">
         <div class="tt">CERTIFICATE</div><h2>Historia 시간 여행 수료증</h2>
         <p><b>하늘</b> 님은 1~6차시 시간 여행을 마치고<br>삼국 통일의 순간을 지켜 냈습니다.</p>
-        <div class="cuts6">${['cut1', 'cut2', 'cut3', 'cut1', 'cut3', 'cut2'].map((c, i) => `<div class="d${i + 2}" style="background-image:url(${IMG}${c}.jpg)"></div>`).join('')}</div>
+        <div class="cuts6">${FIG.map((c, i) => cutCard(c, ['v', 'cheer', 'heart', 'salute', 'v', 'v'][i], 'd' + (i + 2))).join('')}</div>
         <div class="dt">2026년 11월 30일 · Historia</div><div class="seal">Historia<br>수료</div>
       </div>
       <div class="rank">
@@ -491,30 +595,41 @@ const CELLS = [['출발', 'sp', '+200냥'], ['소수림왕', 'goguryeo'], ['광�
 const POS = (() => { const p = []; for (let c = 7; c >= 1; c--) p.push([c, 6]); for (let r = 5; r >= 1; r--) p.push([1, r]); for (let c = 2; c <= 7; c++) p.push([c, 1]); for (let r = 2; r <= 5; r++) p.push([7, r]); return p; })();
 const TEAMS = [['1팀', '#2b3a67'], ['2팀', '#e5484d'], ['3팀', '#12a594'], ['4팀', '#8b5cf6']];
 const OWN = { 1: 0, 2: 0, 4: 2, 7: 0, 8: 1, 9: 2, 12: 1, 13: 1, 16: 0, 18: 3, 19: 1, 20: 2, 10: 1 };
+const TEAMAV = [['은솔', '다온', '루리'], ['하늘', '별빛', '도윤'], ['바람', '새벽', '구름'], ['하람', '소율', '태오']];
+const TOKAV = ['은솔', '하늘', '바람', '하람'];
 function boardHTML({ tok = [3, 12, 9, 20], own = OWN, hl = null } = {}) {
   const cells = CELLS.map(([n, k, s], i) => { const [c, r] = POS[i]; return `<div class="cell ${k === 'sp' ? 'special' : k} ${hl === i ? 'hl' : ''}" style="grid-column:${c};grid-row:${r}">${k === 'sp' ? `<b style="font-size:12px">${n}</b><small style="font-size:9px;font-weight:600;color:var(--mute)">${s}</small>` : `<span class="band"></span>${n}`}${own[i] != null ? `<span class="flag" style="background:${TEAMS[own[i]][1]}"></span>` : ''}</div>`; }).join('');
-  const toks = tok.map((ci, t) => { const [c, r] = POS[ci]; const off = [[-9, -6], [9, -6], [-9, 8], [9, 8]][t]; return `<div class="token" id="tk${t}" style="left:calc(${(c - .5) / 7 * 100}% + ${off[0]}px);top:calc(${(r - .5) / 6 * 100}% + ${off[1]}px);background:${TEAMS[t][1]}"></div>`; }).join('');
+  const toks = tok.map((ci, t) => { const [c, r] = POS[ci]; const off = [[-12, -8], [12, -8], [-12, 10], [12, 10]][t]; return `<div class="token avt" id="tk${t}" style="left:calc(${(c - .5) / 7 * 100}% + ${off[0]}px);top:calc(${(r - .5) / 6 * 100}% + ${off[1]}px);border-color:${TEAMS[t][1]}">${avatar(MATES[TOKAV[t]] || ME)}</div>`; }).join('');
   return `<div class="board3d"><div class="board">${cells}<div class="center"><div class="logo3d">HISTORIA</div></div></div>${toks}</div>`;
 }
 const scenery = () => `<div class="hill" style="width:520px;height:220px;left:-120px;top:120px"></div><div class="hill" style="width:600px;height:260px;right:-160px;bottom:-60px"></div><div class="hill" style="width:420px;height:180px;left:20%;bottom:-90px"></div>${[[6, 30], [9, 36], [4, 70], [86, 26], [90, 60], [82, 80], [12, 86], [70, 90], [30, 12], [62, 10]].map(([x, y]) => `<span class="tree" style="left:${x}%;top:${y}%"></span>`).join('')}`;
-const teamCard = (t, coin, land, pos, now = false, extra = '') => `<div class="team ${now ? 'now' : ''}" style="${pos}"><div class="h"><i style="background:${TEAMS[t][1]}"></i>${TEAMS[t][0]}${t === 1 ? ' <small style="font-size:11px;color:var(--mute);font-weight:700">우리 팀</small>' : ''}${now ? '<span class="tag">차례</span>' : ''}</div><div class="s"><div>보유 코인<b>${coin}냥</b></div><div>차지한 땅<b>${land}칸</b></div></div>${extra}</div>`;
+const teamCard = (t, coin, land, pos, now = false, extra = '') => `<div class="team ${now ? 'now' : ''}" style="${pos}"><div class="h"><i style="background:${TEAMS[t][1]}"></i>${TEAMS[t][0]}${t === 1 ? ' <small style="font-size:11px;color:var(--mute);font-weight:700">우리 팀</small>' : ''}${now ? '<span class="tag">차례</span>' : ''}</div><div class="s"><div>보유 코인<b>${coin}냥</b></div><div>차지한 땅<b>${land}칸</b></div></div><div class="ms">${TEAMAV[t].map((n) => av(n, 'avc', '#fff')).join('')}<span class="muted" style="font-size:11px;margin-left:12px;align-self:center">+3명</span></div>${extra}</div>`;
 const boardScreen = ({ coins = [1250, 980, 870, 700], lands = [4, 4, 3, 2], now = 1, tok, own, hl, hud = true, dice = '🎲' } = {}) => `${header('board')}<div class="bg-wrap">${scenery()}
   ${boardHTML({ tok, own, hl })}
   ${teamCard(0, coins[0], lands[0], 'left:32px;top:96px', now === 0)}${teamCard(1, coins[1], lands[1], 'right:32px;top:96px', now === 1)}${teamCard(2, coins[2], lands[2], 'left:32px;bottom:32px', now === 2)}${teamCard(3, coins[3], lands[3], 'right:160px;bottom:32px', now === 3)}
   ${hud ? `<div class="hud"><div class="tm">남은 시간<b id="clk">25:00</b></div><div class="turn"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[now][1]}"></i>${TEAMS[now][0]} 차례예요</div><div style="display:flex;gap:10px;justify-content:center;align-items:center"><span class="dice" id="dc">${dice}</span><button class="btn" id="roll">주사위 굴리기</button></div><div class="muted" style="font-size:11px;margin-top:10px">이번 차례: 하늘 (2팀 3번째)</div></div>` : ''}
 </div>`;
 
+S['B-00'] = {
+  html: () => `${header('board')}<div class="lockp"><div>
+    <div class="lk">🔒</div>
+    <h1>보드게임은 실시간 쌍방향 수업이 시작되면 열려요</h1>
+    <p class="muted" style="margin-top:10px;line-height:1.7">6차시 실시간 수업 · 11월 30일(월) 15:00 시작<br>그동안 대화형 스토리와 땅따먹기를 먼저 마쳐 두세요.</p>
+    <div class="ct"><div>수업 시작까지<b>00:14:52</b></div><div>우리 팀<b style="display:flex;align-items:center;gap:6px">${TEAMAV[1].map((n) => av(n)).join('')} 2팀</b></div><div>오늘 할 일<b>스토리 → 땅따먹기</b></div></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:24px"><a class="btn" href="#L-01">대화형 스토리 하러 가기</a><a class="btn ghost" href="#D-01">도감 둘러보기</a></div>
+  </div></div>${fab()}`
+};
 S['B-01'] = {
   html: () => {
     const locked = qp('s') === 'lock';
     return `${header('board')}<div class="page">
-    <div class="a-up"><span class="pill dark">보드게임 · 실시간 수업 전용</span></div>
+    <div class="a-up"><span class="pill dark">보드게임 · 실시간 수업이 시작되어 열렸어요</span></div>
     <h1 class="h1 a-up d1" style="margin-top:12px">팀 대항 삼국 부루마블</h1>
     <p class="sub a-up d2">1~6차시에 배운 삼국 시대 전체를 팀과 함께 복습해요.</p>
     <div class="lobby">
       <div class="card a-up d2" style="padding:24px">
         <div class="boxh">우리 팀 · <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:14px;border-radius:50%;background:${TEAMS[1][1]};display:inline-block"></i>2팀</span><span style="margin-left:auto;display:flex;gap:8px"><span class="pill" style="background:#ecfbf2;color:var(--ok)">🎤 팀 마이크 켜짐</span><span class="pill">💬 팀 채팅</span></span></div>
-        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
+        <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}">${av(n)}${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
         <p class="muted" style="font-size:13px;margin-top:12px">주사위는 팀원이 번호 순서대로 돌아가며 굴려요. 오늘 하늘 님은 <b style="color:var(--ink)">3번째</b>예요.</p>
         <div class="boxh" style="margin-top:22px">게임 규칙</div>
         <div class="rules">${[['🪙', '팀마다 <b>1,000냥</b>으로 시작해요'], ['❓', '주인 없는 땅에 도착하면 <b>퀴즈</b>를 맞혀 땅을 차지해요 (30초)'], ['💸', '다른 팀 땅에 도착하면 <b>통행료</b>를 내요'], ['🏁', '출발 칸을 지날 때마다 <b>+200냥</b>'], ['👀', '코인을 모두 잃으면 <b>관전 퀴즈</b> 3개 연속 정답으로 복귀']].map(([i, t]) => `<div><span class="ri">${i}</span><span>${t}</span></div>`).join('')}</div>
@@ -539,7 +654,7 @@ S['B-02'] = {
       for (let i = 0; i < 8; i++) { d.textContent = 1 + Math.floor(Math.random() * 6); await wait(80); }
       d.textContent = 3; d.classList.remove('roll'); await wait(300);
       let at = 12; const tk = $('#tk1');
-      for (let s = 0; s < 3; s++) { at++; const [c, r] = POS[at]; tk.style.left = `calc(${(c - .5) / 7 * 100}% + 9px)`; tk.style.top = `calc(${(r - .5) / 6 * 100}% - 6px)`; tk.classList.remove('hop'); void tk.offsetWidth; tk.classList.add('hop'); await wait(380); }
+      for (let s = 0; s < 3; s++) { at++; const [c, r] = POS[at]; tk.style.left = `calc(${(c - .5) / 7 * 100}% + 12px)`; tk.style.top = `calc(${(r - .5) / 6 * 100}% - 8px)`; tk.classList.remove('hop'); void tk.offsetWidth; tk.classList.add('hop'); await wait(380); }
       $$('.cell')[15].classList.add('hl'); await wait(600); location.hash = 'B-03';
     };
   }
@@ -699,42 +814,87 @@ S['C-01'] = {
 };
 
 /* ---------- 게시판 ---------- */
+const postCuts = () => `<div class="pcomp"><div class="strip shot" style="transform:rotate(-3deg)">${['v', 'cheer', 'heart'].map((k) => cutCard('munmu', k)).join('')}<div class="cap4">문무왕 × 하늘</div></div><div class="pcards">${['gwanggaeto', 'gyebaek', 'kimchunchu'].map((f, i) => cutCard(f, ['cheer', 'salute', 'v'][i])).join('')}</div><span class="stk" style="left:46%;top:14px">🎉</span><span class="stk" style="right:24px;bottom:18px;animation-delay:.2s">👑</span></div>`;
 S['P-01'] = {
   html: () => `${header('feed')}<div class="page">
-    <h1 class="h1 a-up">우리 반 게시판</h1><p class="sub a-up d1">실명과 얼굴 사진 대신 닉네임과 캐릭터 아바타를 써요 · 게시물은 선생님이 관리해요</p>
+    <h1 class="h1 a-up">우리 반 게시판</h1><p class="sub a-up d1">실명과 얼굴 사진 대신 0차시에 만든 아바타와 닉네임을 써요 · 게시물은 선생님이 관리해요</p>
     <div class="feedwrap">
       <div class="side a-up d1"><a class="on" href="#P-01">🏠 홈</a><a href="#P-01">👤 내 피드</a><div style="font-size:12px;color:var(--mute);font-weight:700;margin:12px 14px 4px">해시태그</div><a href="#P-01">#인생네컷</a><a href="#P-01">#스토리캡처</a><a href="#P-01">#학습후기</a></div>
       <div class="posts">
-        <div class="post d2"><div class="h"><i style="background-image:url(${IMG}cut1.jpg)"></i><div>하늘<small>#인생네컷 · 방금 전</small></div></div><div class="img two"><div style="background-image:url(${IMG}cut2.jpg)"></div><div style="background-image:url(${IMG}cut3.jpg)"></div></div><div class="tx">문무왕이랑 기벌포에서 한 컷 📸 드디어 6장 다 모았다!</div><div class="ac"><span class="lk"><span class="heart">♥</span> 12</span><span>💬 3</span></div></div>
-        <div class="post d3"><div class="h"><i style="background-image:url(${IMG}cut3.jpg)"></i><div>바람<small>#스토리캡처 · 10분 전</small></div></div><div class="img" style="background-image:url(${IMG}palace.jpg);height:220px;position:relative"><div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:80%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.95);font-weight:800;color:var(--bad)">⚠ 역사가 바뀌려 하고 있어!</div></div><div class="tx">이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남</div><div class="ac"><span class="lk">♥ 15</span><span>💬 6</span></div></div>
+        <div class="post d2"><div class="h">${av('하늘')}<div>하늘<small>#인생네컷 #신라편 · 방금 전</small></div></div><div class="img">${postCuts()}</div><div class="tx">문무왕이랑 기벌포에서 한 컷 📸 드디어 6장 다 모았다!</div><div class="ac"><span class="lk"><span class="heart">♥</span> 12</span><span>💬 3</span></div></div>
+        <div class="post d3"><div class="h">${av('바람')}<div>바람<small>#스토리캡처 · 10분 전</small></div></div><div class="img" style="background-image:url(${IMG}palace.jpg);height:220px;position:relative"><div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:80%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.95);font-weight:800;color:var(--bad)">⚠ 역사가 바뀌려 하고 있어!</div><span class="stk" style="right:18px;top:14px">😱</span></div><div class="tx">이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남</div><div class="ac"><span class="lk">♥ 15</span><span>💬 6</span></div></div>
       </div>
-      <div class="side a-up d3" style="gap:14px"><button class="btn">＋ 새 게시물 올리기</button><div class="hot"><b style="font-size:14px">🔥 우리 반 인기 게시물</b>${[['cut2', '별빛', '황산벌 선택지에서 두 번 틀렸는데…'], ['cut3', '바람', '역사가 바뀌려 하고 있어!!'], ['cut1', '새벽', '수료증 받았다 🎓']].map(([i, n, t]) => `<div><i style="background-image:url(${IMG}${i}.jpg)"></i><div>${t}<small>${n} · ♥ ${[8, 15, 11][['별빛', '바람', '새벽'].indexOf(n)]}</small></div></div>`).join('')}</div></div>
+      <div class="side a-up d3" style="gap:14px"><a class="btn" href="#P-02">＋ 새 게시물 올리기</a><div class="hot"><b style="font-size:14px">🔥 우리 반 인기 게시물</b>${[['별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['바람', '역사가 바뀌려 하고 있어!!', 15], ['새벽', '수료증 받았다 🎓', 11]].map(([n, t, k]) => `<div>${av(n)}<div>${t}<small>${n} · ♥ ${k}</small></div></div>`).join('')}</div></div>
     </div></div>${fab()}`
+};
+const EMO = ['🎉', '👑', '💛', '⚔️', '🏯', '📸', '🔥', '😆', '😱', '👍', '🐎', '🌸', '✨', '🙌', '💯', '🎓'];
+S['P-02'] = {
+  html: () => `${header('feed')}<div class="page">
+    <a class="muted a-up" href="#P-01" style="font-size:13px;text-decoration:none">← 게시판으로</a>
+    <h1 class="h1 a-up d1" style="margin-top:8px">새 게시물 만들기</h1><p class="sub a-up d1">학습 중에 모은 인생네컷과 스토리 장면을 불러와 꾸며요</p>
+    <div class="compose">
+      <div class="cprev a-up d2"><div class="post" style="border:0;border-radius:0;animation:none"><div class="h">${av('하늘')}<div>하늘<small>미리보기</small></div></div></div>
+        <div class="canvas" id="cv">
+          <div class="strip shot" id="atCut">${['v', 'cheer', 'heart'].map((k) => cutCard('munmu', k)).join('')}<div class="cap4">문무왕 × 하늘 · 676 기벌포</div></div>
+          <div class="story" id="atStory" style="background-image:url(${IMG}palace.jpg)"><span>김춘추: “당과 손을 잡아야 삼국을 하나로 만들 수 있어.”</span></div>
+          <span class="stk" style="left:30px;top:16px">🎉</span><span class="stk" style="right:40px;top:20px;animation-delay:.15s">👑</span><span class="stk" style="left:44%;top:22px;animation-delay:.3s">💛</span>
+        </div>
+        <div style="padding:16px 18px;font-size:14px;line-height:1.7"><span id="ctx">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</span><div class="tags" style="margin-top:10px">${['#인생네컷', '#스토리캡처', '#신라편'].map((t) => `<span class="on">${t}</span>`).join('')}</div></div>
+      </div>
+      <div class="card a-up d3" style="padding:20px;display:flex;flex-direction:column;gap:18px">
+        <div><div class="boxh">1. 불러오기 <small>학습 기록에서 바로 연동</small></div><div class="attach" style="margin-top:10px"><button class="on" data-t="atCut"><i>📸</i>내 인생네컷<small class="muted">6장</small></button><button class="on" data-t="atStory"><i>🎬</i>스토리 캡처<small class="muted">4장</small></button><button><i>🎓</i>수료증<small class="muted">1장</small></button></div></div>
+        <div><div class="boxh">2. 이모지 스티커 <small>눌러서 붙이기</small></div><div class="emos" style="margin-top:10px">${EMO.map((e, i) => `<button class="${[0, 1, 2].includes(i) ? 'on' : ''}">${e}</button>`).join('')}</div></div>
+        <div><div class="boxh">3. 글 쓰기</div><textarea class="ta" id="cta" style="margin-top:10px;min-height:76px;font-size:14px">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</textarea></div>
+        <div><div class="boxh">4. 해시태그</div><div class="tags" style="margin-top:10px">${['#인생네컷', '#스토리캡처', '#신라편', '#학습후기', '#보드게임'].map((t, i) => `<span class="${i < 3 ? 'on' : ''}">${t}</span>`).join('')}</div></div>
+        <a class="btn" href="#P-01">게시하기</a><p class="muted" style="font-size:12px;margin-top:-8px">실명·얼굴 사진은 올릴 수 없어요 · 선생님이 게시판을 관리해요</p>
+      </div>
+    </div></div>${fab()}`,
+  init() {
+    const cv = $('#cv');
+    const addStk = (e) => { const s = document.createElement('span'); s.className = 'stk'; s.textContent = e; s.style.left = 10 + Math.random() * 75 + '%'; s.style.top = 10 + Math.random() * 70 + '%'; cv.appendChild(s); };
+    $$('.emos button').forEach((b) => b.onclick = () => { b.classList.add('on'); addStk(b.textContent); });
+    $$('.attach button').forEach((b) => b.onclick = () => { b.classList.toggle('on'); const t = b.dataset.t && $('#' + b.dataset.t); if (t) t.style.display = b.classList.contains('on') ? '' : 'none'; });
+    $('#cta').oninput = (e) => { $('#ctx').textContent = e.target.value; };
+    $$('.compose .tags span').forEach((t) => t.onclick = () => t.classList.toggle('on'));
+    window.__demoCompose = async () => { for (const i of [3, 4, 9]) { $$('.emos button')[i].click(); await wait(500); } };
+  }
 };
 
 /* ---------- 교사용 ---------- */
-const STU = [['하늘', '자기성찰', '5/5', '85%', '정답', 'g', '제출'], ['별빛', '자기성찰', '5/5', '91%', '정답', 'g', '제출'], ['바람', '보드게임', '4/5', '88%', '정답', 'g', '작성 중'], ['새벽', '보드게임', '5/5', '86%', '오답→재시도', 'y', '미제출'], ['도윤', '보드게임', '4/5', '79%', '정답', 'g', '미제출'], ['서아', '땅따먹기', '3/5', '72%', '오답→재시도', 'y', '미제출'], ['지호', '대화형 스토리', '2/5', '64%', '–', 'n', '미제출'], ['민준', '땅따먹기', '4/5', '70%', '오답→재시도', 'y', '미제출']];
 S['T-01'] = {
   html: () => `${theader('dash')}<div class="page">
-    <div style="display:flex;align-items:flex-end;justify-content:space-between" class="a-up"><div><span class="pill dark">● 실시간 수업 진행 중 · 32분 경과</span><h1 class="h1" style="margin-top:10px">3학년 2반 · 6차시 실시간 수업 현황</h1></div><div style="display:flex;gap:8px"><button class="btn line sm">보드게임 열기 🔓</button><button class="btn sm">결과 내보내기</button></div></div>
-    <div class="kpis">${[['접속', '24', '/24명', 100], ['대화형 스토리 완료', '22', '명', 92], ['땅따먹기 완료', '19', '명', 79], ['평균 정답률(첫 시도)', '78', '%', 78]].map(([l, v, u, w], i) => `<div class="kpi a-up d${i + 1}"><small>${l}</small><b>${v}<span>${u}</span></b><div class="pbar"><i style="width:${w}%"></i></div></div>`).join('')}</div>
-    <div class="tgrid">
-      <div class="card a-up d3" style="padding:18px 18px 8px"><div class="boxh">학습자별 현황 <small>하위목표 1 = 스토리 첫 선택 정답 인물 수 · 정답률은 첫 시도 기준</small></div>
-        <table class="tb" style="margin-top:8px"><thead><tr><th>닉네임</th><th>진행 단계</th><th>하위목표 1</th><th>땅따먹기 정답률</th><th>통일 관문 첫 시도</th><th>자기성찰</th></tr></thead><tbody>
-        ${STU.map(([n, s, g1, r, gate, c, rf], i) => `<tr><td><span class="nick"><i style="background-image:url(${IMG}${['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}</span></td><td>${s}</td><td>${g1}</td><td>${r}</td><td><span class="st ${c}">${gate}</span></td><td><span class="st ${rf === '제출' ? 'g' : rf === '작성 중' ? 'y' : 'n'}">${rf}</span></td></tr>`).join('')}</tbody></table></div>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="card a-up d4" style="padding:18px"><div class="boxh">부루마블 팀별 정답률 <small>형성적 확인 · 평가 미반영</small></div><div class="bars">${[['1팀', 72, TEAMS[0][1]], ['2팀', 78, TEAMS[1][1]], ['3팀', 65, TEAMS[2][1]], ['4팀', 58, TEAMS[3][1]]].map(([t, v, c]) => `<div>${t} <span style="float:right">${v}%</span><div class="bb"><i style="width:${v}%;background:${c}"></i></div></div>`).join('')}</div></div>
-        <div class="card a-up d5" style="padding:18px"><div class="boxh">자주 틀린 문제 TOP 3</div><ol style="margin:10px 0 0 18px;font-size:13px;line-height:1.9;font-weight:600"><li>연개소문 사후 내분과 평양성 함락의 순서 <span class="st r">41%</span></li><li>장수왕의 평양 천도 <span class="st r">33%</span></li><li>근초고왕과 성왕 구분 <span class="st y">25%</span></li></ol></div>
-        <div class="card a-up d6" style="padding:18px;display:flex;gap:10px"><div class="kpi" style="flex:1;padding:12px 14px"><small>1:1 질문</small><b style="font-size:22px">2<span>건</span></b></div><div class="kpi" style="flex:1;padding:12px 14px"><small>게시판 신고</small><b style="font-size:22px">0<span>건</span></b></div></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between" class="a-up"><div><span class="pill dark">1~6차시 누적 · 11월 30일 15:32 기준</span><h1 class="h1" style="margin-top:10px">3학년 2반 학습 통계</h1></div><div style="display:flex;gap:8px"><button class="btn line sm">실시간 수업 시작 · 보드게임 열기 🔓</button><button class="btn sm">통계 내보내기</button></div></div>
+    <div class="kpis">${[['평균 진행률', '86', '%', 86], ['정시 제출률', '81', '%', 81], ['평균 정답률(첫 시도)', '78', '%', 78], ['하위목표 모두 달성', '17', '/24명', 71]].map(([l, v, u, w], i) => `<div class="kpi a-up d${i + 1}"><small>${l}</small><b>${v}<span>${u}</span></b><div class="pbar"><i style="width:${w}%"></i></div></div>`).join('')}</div>
+    <div class="sgrid">
+      <div class="card a-up d3" style="padding:18px 20px"><div class="boxh">차시별 진행률 <small>학습 완료 학생 비율</small></div>
+        ${[['0차시', 100], ['1차시', 100], ['2차시', 96], ['3차시', 92], ['4차시', 92], ['5차시', 88], ['6차시', 46]].map(([t, v], i) => `<div class="prow"><span>${t}</span><span class="pb"><i style="width:${v}%;${i === 6 ? 'background:var(--silla)' : ''}"></i></span><b style="text-align:right">${v}%</b></div>`).join('')}
+        <div class="muted" style="font-size:12px;margin-top:10px">6차시는 실시간 수업 진행 중 · 마감 12월 7일</div></div>
+      <div class="card a-up d4" style="padding:18px 20px"><div class="boxh">차시별 제출 현황 <small>정시 · 지각 · 미제출 (24명)</small></div>
+        ${[['1차시', 22, 2], ['2차시', 21, 2], ['3차시', 17, 5], ['4차시', 19, 3], ['5차시', 18, 3]].map(([t, a, b]) => `<div class="prow" style="grid-template-columns:52px 1fr 70px"><span>${t}</span><span class="stack"><i style="width:${a / 24 * 100}%;background:var(--ink)"></i><i style="width:${b / 24 * 100}%;background:#f0b64a"></i></span><small class="muted" style="text-align:right">${a}·${b}·${24 - a - b}</small></div>`).join('')}
+        <div class="lgd"><span style="--c:var(--ink)">정시</span><span style="--c:#f0b64a">지각 제출</span><span style="--c:var(--soft2)">미제출</span></div></div>
+      <div class="card a-up d5" style="padding:18px 20px"><div class="boxh">하위목표 달성률 <small>자기성찰 · 퀴즈 결과 종합</small></div>
+        ${[['인물과 통일 과정 사건 연결', 82], ['삼국 시대 전체 질문에 답하기', 76], ['다섯 사건 순서·원인과 결과', 71]].map(([t, v], i) => `<div class="prow" style="grid-template-columns:200px 1fr 44px"><span>${i + 1}. ${t}</span><span class="pb"><i style="width:${v}%"></i></span><b style="text-align:right">${v}%</b></div>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card a-up d5" style="padding:18px 20px"><div class="boxh">정답률 분포 <small>학생 수</small></div><div class="hist">${[['~59%', 2], ['60~69', 4], ['70~79', 7], ['80~89', 8], ['90~', 3]].map(([t, n]) => `<div style="height:${n / 8 * 100}%"><b>${n}</b><small>${t}</small></div>`).join('')}</div></div>
+        <div class="card a-up d6" style="padding:18px 20px"><div class="boxh">자주 틀린 문제</div><ol style="margin:10px 0 0 18px;font-size:12.5px;line-height:1.9;font-weight:600"><li>내분과 평양성 함락 순서 <span class="st r">41%</span></li><li>장수왕의 평양 천도 <span class="st r">33%</span></li><li>근초고왕과 성왕 구분 <span class="st y">25%</span></li></ol></div>
       </div>
     </div></div>`
 };
+const STU = [['하늘', '6차시 · 자기성찰', 100, '85%', '정시 6 · 지각 1', 'g', '제출'], ['별빛', '6차시 · 자기성찰', 100, '91%', '정시 7', 'g', '제출'], ['바람', '6차시 · 보드게임', 92, '88%', '정시 6', 'g', '작성 중'], ['새벽', '6차시 · 보드게임', 92, '86%', '정시 5 · 지각 1', 'y', '미제출'], ['도윤', '6차시 · 보드게임', 92, '79%', '정시 6', 'g', '미제출'], ['서아', '6차시 · 땅따먹기', 88, '72%', '정시 4 · 지각 2', 'y', '미제출'], ['지호', '5차시 · 대화형 스토리', 71, '64%', '정시 3 · 지각 2 · 미제출 1', 'r', '미제출'], ['민준', '6차시 · 땅따먹기', 88, '70%', '정시 5 · 지각 1', 'y', '미제출']];
 S['T-02'] = {
+  html: () => `${theader('stu')}<div class="page">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between" class="a-up"><div><span class="pill dark">● 6차시 실시간 수업 진행 중 · 32분 경과</span><h1 class="h1" style="margin-top:10px">학생별 현황</h1></div><div style="display:flex;gap:8px"><button class="btn line sm">지각·미제출만 보기</button><button class="btn sm">학부모 안내 내보내기</button></div></div>
+    <div class="card a-up d2" style="padding:18px 20px 8px;margin-top:20px"><div class="boxh">학습자별 진행 · 평가 <small>정답률은 첫 시도 기준 · 이름 대신 닉네임으로 표시</small></div>
+      <table class="tb" style="margin-top:8px"><thead><tr><th>닉네임</th><th>현재 위치</th><th>전체 진행률</th><th>땅따먹기 정답률</th><th>차시 제출</th><th>자기성찰</th></tr></thead><tbody>
+      ${STU.map(([n, s, pr, r, sub, c, rf]) => `<tr><td><span class="nick">${av(n)}${n}</span></td><td>${s}</td><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="pbar" style="width:90px;display:inline-block"><i style="width:${pr}%"></i></span>${pr}%</span></td><td>${r}</td><td><span class="st ${c}">${sub}</span></td><td><span class="st ${rf === '제출' ? 'g' : rf === '작성 중' ? 'y' : 'n'}">${rf}</span></td></tr>`).join('')}</tbody></table></div>
+    </div>`
+};
+S['T-03'] = {
   html: () => `${theader('fb')}<div class="page">
     <h1 class="h1 a-up">자기성찰 피드백 <span class="muted" style="font-size:16px;font-weight:600">· 제출 18명 / 24명 · 마감 12월 7일</span></h1>
     <div class="tfb">
       <div class="card a-up d1" style="padding:22px">
-        <div class="boxh"><span style="display:flex;align-items:center;gap:10px"><img src="${IMG}cut1.jpg" style="width:36px;height:36px;border-radius:50%;object-fit:cover">하늘</span><small>11월 30일 16:52 제출</small></div>
+        <div class="boxh"><span style="display:flex;align-items:center;gap:10px">${av('하늘', 'avc lg')}하늘</span><small>11월 30일 16:52 제출</small></div>
         <div class="sumrow"><span class="st g">이제 이해함 2</span><span class="st y">아직 헷갈림 2 · 인물 혼동</span><span class="st n">하위목표 1 잘함 · 2 보통 · 3 잘함</span></div>
         <div style="font-size:13px;font-weight:800;margin-top:18px">한두 줄 성찰</div>
         <div class="quote" style="margin-top:8px">나는 나당 동맹부터 삼국 통일까지 순서를 잘 이해했다. 나는 백제와 고구려 왕들의 업적이 헷갈려서 근초고왕과 장수왕을 다시 확인하고 싶다.</div>
