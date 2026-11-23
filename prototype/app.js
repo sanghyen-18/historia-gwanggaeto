@@ -16,7 +16,7 @@ const header = (on) => `
   <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
-    <div class="me"><img src="${IMG}cut1.jpg" alt="">하늘</div>
+    <div class="me"><img src="${IMG}av_g1.jpg" alt="" style="object-position:center 28%">하늘</div>
   </div>
 </header>`;
 const theader = (on) => `
