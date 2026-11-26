@@ -16,14 +16,14 @@ const header = (on) => `
   <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
-    <div class="me"><img src="${IMG}av_g1.jpg" alt="" style="object-position:center 28%">하늘</div>
+    <div class="me"><img src="${IMG}av_face.jpg" alt="">하늘</div>
   </div>
 </header>`;
 const theader = (on) => `
 <header class="hd teacher">
   <a class="logo" href="#T-01"><img src="${IMG}logo.png" alt="Historia" style="display:inline;height:26px"><span class="tbadge">교사용</span></a>
   <nav>${[['dash', '학습 통계', 'T-01'], ['stu', '학생별 현황', 'T-02'], ['fb', '자기성찰 피드백', 'T-03'], ['b', '게시판 관리', 'P-01']].map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
-  <div class="right"><span>3학년 2반 · 24명</span><div class="me"><img src="${IMG}guide-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
+  <div class="right"><span>3학년 2반 · 24명</span><div class="me"><img src="${IMG}teacher-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
 </header>`;
 const fab = () => `<button class="fab" onclick="location.hash='C-01'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>AI 챗봇</button>`;
 const ph = (name, cls = '') => `<div class="ph-person ${cls}"><span class="lb">${name} 일러스트 자리</span><svg viewBox="0 0 120 120"><path fill="#9c8656" d="M60 18l7 10 9-8 2 12H42l2-12 9 8z"/><circle cx="60" cy="48" r="16" fill="#9c8656"/><path fill="#9c8656" d="M22 120c2-28 18-44 38-44s36 16 38 44z"/></svg></div>`;
@@ -54,7 +54,7 @@ function mapSVG({ gates = GATES, own = 'all', fillAnim = [], labels = true, vb =
   const sea = Object.entries(M.labels).filter(([k]) => k === '황해' || k === '동해').map(([k, [x, y]]) => `<text class="sea" x="${x}" y="${y}" text-anchor="middle">${k}</text>`).join('');
   return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="${M.w}" height="${M.h}" fill="#e6edf3"/><path class="ctx" d="${M.context}"/>${sea}${rs}${lb}${gs}</svg>`;
 }
-const ph3 = (i, st = '') => `<i style="background-image:url(${IMG}cut${i % 3 + 1}.jpg);${st}"></i>`;
+const ph3 = (i, st = '') => `<i style="background-image:url(${IMG}${i === 0 ? 'av_face' : 'cut' + (i % 3 + 1)}.jpg);${st}"></i>`;
 const mapPanel = (extra = {}) => {
   const n = extra.n ?? 21, cuts = extra.cuts ?? 5;
   const cutImgs = ['cut1', 'cut2', 'cut3', 'cut1', 'cut2', 'cut3'];
@@ -127,29 +127,52 @@ S['H-01'] = {
 };
 
 /* 00 아바타 만들기 (0차시) */
-const AVC = { g: { t: '여학생', poses: [['av_g1', '브이'], ['av_g2', '볼 받치기'], ['av_g3', '윙크 브이']] }, b: { t: '남학생', poses: [['av_b1', '브이'], ['av_b2', '윙크 브이']] } };
+const AVOUT = ['교복', '니트 조끼', '후드티', '데님 재킷', '한복', '트레이닝복'];
+const AVPRE = { g: { 0: 'avm_g_uni', 1: 'avm_g_knit' }, b: { 4: 'avm_b_hanbok' } };
+const AVHAIR = { g: ['긴 웨이브', '단발', '포니테일', '숏컷', '긴 생머리', '똥머리'], b: ['곱슬 짧은 머리'] };
+const HCOL = ['#2f2f33', '#3f2c24', '#6b4a33', '#8a5a35', '#b08a6a', '#d6b996'];
+const TABS = [['face', '얼굴', '<circle cx="12" cy="12" r="8.5"/><path d="M9 14.5c1.6 1.4 4.4 1.4 6 0"/>'], ['hair', '헤어', '<path d="M5 19c-1-6 1-13 7-13s8 7 7 13M8 10c2 1 6 1 8-2"/>'], ['outfit', '의상', '<path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-1 2-2.5 3-4 3S9 6 8 4z"/>'], ['acc', '소품', '<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3"/>'], ['emo', '표정', '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>']];
 S['A-01'] = {
-  html: () => `${header('')}<div class="page">
-    <div class="a-up"><span class="pill dark">0차시 · 오리엔테이션 · 10월 19일</span></div>
-    <h1 class="h1 a-up d1" style="margin-top:12px">시간 여행에 함께할 내 아바타를 골라요</h1>
-    <p class="sub a-up d2">실명과 얼굴 사진 대신 이 캐릭터와 닉네임으로 활동해요.</p>
-    <div class="avmake">
-      <div class="avprev a-up d2"><div class="frame"><img id="avbig" src="${IMG}av_g1.jpg" alt="선택한 아바타"></div><div class="nick" id="avnk">하늘</div><small class="muted" id="avsub">여학생 · 브이</small></div>
-      <div class="card avopt a-up d3" style="padding:26px">
-        <div class="grp"><b>1. 캐릭터</b><div class="chars">${Object.entries(AVC).map(([k, c], i) => `<button class="${i === 0 ? 'on' : ''}" data-c="${k}"><img src="${IMG}${c.poses[0][0]}.jpg" alt="">${c.t}</button>`).join('')}</div></div>
-        <div class="grp"><b>2. 포즈 · 표정</b><div class="pgrid" id="pg"></div></div>
-        <div class="grp"><b>3. 닉네임 <small class="muted" style="font-weight:500">실명은 쓸 수 없어요 · 8자 이내</small></b><input class="nkin" id="nk" value="하늘" maxlength="8"></div>
-        <a class="btn" href="#H-02" style="margin-top:4px">이 아바타로 여행 시작하기 →</a>
+  html: () => `${header('')}<div class="page avpage">
+    <div class="a-up"><span class="pill dark">0차시 · 오리엔테이션</span></div>
+    <h1 class="h1 a-up d1" style="margin-top:10px">시간 여행에 함께할 내 아바타를 만들어요</h1>
+    <p class="sub a-up d1">나만의 아바타를 꾸미고, 이름을 정해요.</p>
+    <div class="avmk">
+      <div class="avpv a-up d2"><span class="pvtag">미리보기</span><img id="avbig" src="${IMG}avm_g_knit.jpg" alt="아바타 미리보기"><div class="rot"><button aria-label="왼쪽으로 돌리기">↺</button><button aria-label="오른쪽으로 돌리기">↻</button></div><div class="pvnm" id="avnk">하늘</div></div>
+      <div class="avpanel a-up d3">
+        <div class="base"><b>기본 아바타</b><button class="on" data-c="g">여자<i>✓</i></button><button data-c="b">남자<i>✓</i></button></div>
+        <div class="avtabs">${TABS.map(([k, t, ic]) => `<button data-t="${k}" class="${k === 'outfit' ? 'on' : ''}"><svg viewBox="0 0 24 24">${ic}</svg>${t}</button>`).join('')}</div>
+        <div class="avbody" id="avbody"></div>
+        <div class="nmrow"><b>이름</b><div class="nmin"><input id="nk" value="하늘" maxlength="8" placeholder="실명이나 닉네임"><span id="nkc">2/8</span></div></div>
+        <p class="nmnote">실명이나 닉네임 모두 쓸 수 있어요 · 게시판·보드게임·교사 화면에 이 이름으로 표시돼요</p>
+        <div class="avbtns"><button class="btn line" id="avreset">초기화</button><a class="btn green" href="#H-02">아바타 저장</a></div>
       </div>
     </div></div>${fab()}`,
   init() {
-    let ch = 'g';
-    const pick = (src, t) => { const im = $('#avbig'); im.classList.remove('pop'); void im.offsetWidth; im.src = IMG + src + '.jpg'; im.classList.add('pop'); $('#avsub').textContent = `${AVC[ch].t} · ${t}`; $$('#pg button').forEach((b) => b.classList.toggle('on', b.dataset.s === src)); };
-    const drawPoses = () => { $('#pg').innerHTML = AVC[ch].poses.map(([src, t], i) => `<button class="${i === 0 ? 'on' : ''}" data-s="${src}"><img src="${IMG}${src}.jpg" alt=""><span>${t}</span></button>`).join(''); $$('#pg button').forEach((b) => b.onclick = () => pick(b.dataset.s, b.textContent)); };
-    $$('.chars button').forEach((b) => b.onclick = () => { ch = b.dataset.c; $$('.chars button').forEach((x) => x.classList.toggle('on', x === b)); drawPoses(); pick(AVC[ch].poses[0][0], AVC[ch].poses[0][1]); });
-    $('#nk').oninput = (e) => { $('#avnk').textContent = e.target.value || '닉네임'; };
-    drawPoses();
-    window.__demoAvatar = async () => { $$('#pg button')[1].click(); await wait(900); $$('#pg button')[2].click(); await wait(900); $$('.chars button')[1].click(); await wait(900); $$('#pg button')[1].click(); await wait(900); $$('.chars button')[0].click(); await wait(700); };
+    const st = { c: 'g', tab: 'outfit', out: 1, hair: 0, hc: 3, skin: 1, acc: 0, emo: 0 };
+    const pv = () => { const k = (AVPRE[st.c] || {})[st.out]; if (k) { const im = $('#avbig'); if (!im.src.endsWith(k + '.jpg')) { im.classList.remove('pop'); void im.offsetWidth; im.src = IMG + k + '.jpg'; im.classList.add('pop'); } } };
+    const tile = (img, t, on, attr) => `<button class="tile ${on ? 'on' : ''}" ${attr}>${img ? `<img src="${IMG}${img}.jpg" alt="">` : ''}<span>${t}</span><i>✓</i></button>`;
+    const body = () => {
+      const c = st.c, b = $('#avbody');
+      if (st.tab === 'outfit') b.innerHTML = `<h4>의상 선택</h4><div class="tgrid3">${AVOUT.map((t, i) => tile(`avo_${c}${i}`, t, st.out === i, `data-o="${i}"`)).join('')}</div>`;
+      else if (st.tab === 'hair') b.innerHTML = `<h4>헤어스타일</h4><div class="tgrid3 hair">${AVHAIR[c].map((t, i) => tile(`avh_${c}${i}`, t, st.hair === i, `data-h="${i}"`)).join('')}</div><div class="colrow"><b>머리 색상</b>${HCOL.map((x, i) => `<button class="sw2 ${st.hc === i ? 'on' : ''}" data-hc="${i}" style="background:${x}"></button>`).join('')}</div>`;
+      else if (st.tab === 'face') b.innerHTML = `<h4>피부 톤</h4><div class="colrow">${['#f8e1cf', '#f1d1b5', '#e5bb97', '#d09f78', '#a97856'].map((x, i) => `<button class="sw2 ${st.skin === i ? 'on' : ''}" data-sk="${i}" style="background:${x}"></button>`).join('')}</div><h4 style="margin-top:18px">눈 모양</h4><div class="chips2">${['동그란 눈', '반달 눈', '또렷한 눈', '처진 눈'].map((t, i) => `<button class="${i === 0 ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+      else if (st.tab === 'acc') b.innerHTML = `<h4>소품 선택</h4><div class="chips2 big">${[['🚫', '없음'], ['👓', '안경'], ['🎀', '머리핀'], ['🧢', '모자'], ['🎒', '책가방'], ['⏳', '모래시계']].map(([e, t], i) => `<button class="${st.acc === i ? 'on' : ''}" data-a="${i}"><em>${e}</em>${t}</button>`).join('')}</div>`;
+      else b.innerHTML = `<h4>표정 선택</h4><div class="chips2 big">${[['🙂', '미소'], ['😄', '활짝'], ['😉', '윙크'], ['😮', '놀람']].map(([e, t], i) => `<button class="${st.emo === i ? 'on' : ''}" data-e="${i}"><em>${e}</em>${t}</button>`).join('')}</div>`;
+      $$('[data-o]', b).forEach((x) => x.onclick = () => { st.out = +x.dataset.o; body(); pv(); });
+      $$('[data-h]', b).forEach((x) => x.onclick = () => { st.hair = +x.dataset.h; body(); });
+      $$('[data-hc]', b).forEach((x) => x.onclick = () => { st.hc = +x.dataset.hc; body(); });
+      $$('[data-sk]', b).forEach((x) => x.onclick = () => { st.skin = +x.dataset.sk; body(); });
+      $$('[data-a]', b).forEach((x) => x.onclick = () => { st.acc = +x.dataset.a; body(); });
+      $$('[data-e]', b).forEach((x) => x.onclick = () => { st.emo = +x.dataset.e; body(); });
+      $$('.chips2:not(.big) button', b).forEach((x) => x.onclick = () => $$('.chips2 button', b).forEach((y) => y.classList.toggle('on', y === x)));
+    };
+    $$('.avtabs button').forEach((x) => x.onclick = () => { st.tab = x.dataset.t; $$('.avtabs button').forEach((y) => y.classList.toggle('on', y === x)); body(); });
+    $$('.base button').forEach((x) => x.onclick = () => { st.c = x.dataset.c; st.out = st.c === 'g' ? 1 : 4; st.hair = 0; $$('.base button').forEach((y) => y.classList.toggle('on', y === x)); body(); pv(); });
+    $('#nk').oninput = (e) => { $('#avnk').textContent = e.target.value || '이름'; $('#nkc').textContent = `${e.target.value.length}/8`; };
+    $('#avreset').onclick = () => { $$('.base button')[0].click(); $$('.avtabs button')[2].click(); };
+    body(); if (qp('t')) $(`.avtabs [data-t="${qp('t')}"]`).click(); if (qp('c') === 'b') $$('.base button')[1].click();
+    window.__demoAvatar = async () => { const tb = (k) => $(`.avtabs [data-t="${k}"]`).click(); $$('[data-o]')[0].click(); await wait(1100); $$('[data-o]')[1].click(); await wait(900); tb('hair'); await wait(800); $$('[data-h]')[2].click(); await wait(500); $$('[data-hc]')[1].click(); await wait(700); tb('outfit'); await wait(500); $$('.base button')[1].click(); await wait(1300); $$('.base button')[0].click(); await wait(700); };
   }
 };
 
@@ -221,7 +244,7 @@ S['L-02'] = {
     <div class="mission">
       <div class="gear">${gear}</div><div class="gear g2">${gear}</div><div class="rift"></div>
       <div class="inner">
-        <div class="gd"><img src="${guideAv}" alt="시간 안내인" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="gd"><img src="${IMG}guide.png" alt="시간 안내인 다람쥐"></div>
         <div class="say"><span style="font-size:14px;font-weight:700;opacity:.7;display:block;margin-bottom:6px">시간 안내인</span>마지막 <em>시간의 틈</em>이 열렸어!<br>삼국이 하나가 되기까지의 역사가<br>바뀌지 않도록 지켜 줘.</div>
         <div class="mcard"><div class="lb">MISSION</div><b>실제 역사와 같은 선택을 하세요. 틀린 선택을 하면 역사가 흔들려요.</b>
           <ul><li>🔀 중요한 순간마다 두 개의 선택지가 나와요</li><li>📖 만난 인물과 사건은 도감에 자동으로 모여요</li><li>🗺️ 이야기를 마치면 오늘의 땅따먹기가 열려요</li></ul></div>
@@ -592,7 +615,7 @@ S['B-01'] = {
         <div class="mem">${['하늘', '별빛', '도윤', '서아', '지호', '민준'].map((n, i) => `<div class="${n === '하늘' ? 'me3' : ''}"><i style="background-image:url(${IMG}${['cut1', 'cut2', 'cut3'][i % 3]}.jpg)"></i>${n}<span class="muted" style="margin-left:auto;font-size:11px">${i + 1}번</span></div>`).join('')}</div>
         <p class="muted" style="font-size:13px;margin-top:12px">주사위는 팀원이 번호 순서대로 돌아가며 굴려요. 오늘 하늘 님은 <b style="color:var(--ink)">3번째</b>예요.</p>
         <div class="boxh" style="margin-top:22px">게임 규칙</div>
-        <div class="rules">${[['🪙', '팀마다 <b>1,000냥</b>으로 시작해요'], ['❓', '주인 없는 땅에 도착하면 <b>퀴즈</b>를 맞혀 땅을 차지해요 (30초)'], ['💸', '다른 팀 땅에 도착하면 <b>통행료</b>를 내요'], ['🏁', '출발 칸을 지날 때마다 <b>+200냥</b>'], ['👀', '코인을 모두 잃으면 <b>관전 퀴즈</b> 3개 연속 정답으로 복귀']].map(([i, t]) => `<div><span class="ri">${i}</span><span>${t}</span></div>`).join('')}</div>
+        <div class="rules">${[['🪙', '팀마다 <b>1,000냥</b>으로 시작해요'], ['❓', '주인 없는 땅에 도착하면 <b>퀴즈</b>를 맞혀 땅을 차지해요 (30초)'], ['💸', '다른 팀 땅에 도착하면 <b>통행료</b>를 내요'], ['🏁', '판을 한 바퀴 돌 때마다 <b>+200냥</b>'], ['👀', '코인을 모두 잃으면 <b>관전 퀴즈</b> 3개 연속 정답으로 복귀']].map(([i, t]) => `<div><span class="ri">${i}</span><span>${t}</span></div>`).join('')}</div>
       </div>
       <div class="card a-up d3 ${locked ? '' : ''}" style="padding:24px;display:flex;flex-direction:column">
         ${locked ? `<div style="flex:1;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">🔒</div><h3 style="font-size:22px;margin-top:10px">보드게임은 선생님이 열어 줘요</h3><p class="muted" style="margin-top:8px;line-height:1.6">그동안 도감을 둘러보거나<br>지난 이야기를 다시 볼 수 있어요.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><a class="btn ghost sm" href="#D-01">도감 둘러보기</a><a class="btn ghost sm" href="#L-01">지난 이야기</a></div></div></div>`
@@ -776,7 +799,7 @@ S['C-01'] = {
 /* ---------- 게시판 ---------- */
 S['P-01'] = {
   html: () => `${header('feed')}<div class="page">
-    <h1 class="h1 a-up">우리 반 게시판</h1><p class="sub a-up d1">실명과 얼굴 사진 대신 닉네임과 캐릭터 아바타를 써요 · 게시물은 선생님이 관리해요</p>
+    <h1 class="h1 a-up">우리 반 게시판</h1><p class="sub a-up d1">0차시에 정한 이름(실명 또는 닉네임)과 아바타로 활동해요 · 게시물은 선생님이 관리해요</p>
     <div class="feedwrap">
       <div class="side a-up d1"><a class="on" href="#P-01">🏠 홈</a><a href="#P-01">👤 내 피드</a><div style="font-size:12px;color:var(--mute);font-weight:700;margin:12px 14px 4px">해시태그</div><a href="#P-01">#인생네컷</a><a href="#P-01">#스토리캡처</a><a href="#P-01">#학습후기</a></div>
       <div class="posts">
@@ -787,35 +810,45 @@ S['P-01'] = {
     </div></div>${fab()}`
 };
 const EMO = ['🎉', '👑', '💛', '⚔️', '🏯', '📸', '🔥', '😆', '😱', '👍', '🐎', '🌸', '✨', '🙌', '💯', '🎓'];
+const MYCUTS = [['cut1', '1차시', '삼국의 성립'], ['cut2', '2차시', '중앙 집권'], ['cut3', '3차시', '백제·고구려'], ['cut1', '4차시', '신라의 성장'], ['cut3', '5차시', '수·당과 고구려'], ['cut2', '6차시', '기벌포 · 문무왕']];
+const FRAMES = [['기본', '#ffffff', '#16191f'], ['고구려', '#c8463d', '#fff'], ['백제', '#3f6fb5', '#fff'], ['신라', '#f2b705', '#16191f']];
 S['P-02'] = {
-  html: () => `${header('feed')}<div class="page">
+  html: () => `${header('feed')}<div class="page" style="padding-top:18px">
     <a class="muted a-up" href="#P-01" style="font-size:13px;text-decoration:none">← 게시판으로</a>
-    <h1 class="h1 a-up d1" style="margin-top:8px">새 게시물 만들기</h1><p class="sub a-up d1">학습 중에 모은 인생네컷과 스토리 장면을 불러와 꾸며요</p>
+    <h1 class="h1 a-up d1" style="margin-top:6px;font-size:28px">새 게시물 만들기</h1><p class="sub a-up d1">학습 중에 모은 인생네컷을 골라 프레임과 스티커로 꾸미고, 스토리 장면도 함께 올려요</p>
     <div class="compose">
       <div class="cprev a-up d2"><div class="post" style="border:0;border-radius:0;animation:none"><div class="h">${ph3(0)}<div>하늘<small>미리보기</small></div></div></div>
         <div class="canvas" id="cv">
-          <div class="cutimg" id="atCut"><img src="${IMG}cut1.jpg" alt="내 인생네컷"></div>
+          <div class="cframe" id="atCut" style="--fb:#f2b705;--ft:#16191f"><img id="cutImg" src="${IMG}cut2.jpg" alt="내 인생네컷"><div class="fcap"><b id="cutCap">6차시 · 기벌포 · 문무왕</b><small>Historia 인생네컷 · 하늘</small></div></div>
           <div class="story" id="atStory" style="background-image:url(${IMG}palace.jpg)"><span>김춘추: “당과 손을 잡아야 삼국을 하나로 만들 수 있어.”</span></div>
-          <span class="stk" style="left:30px;top:16px">🎉</span><span class="stk" style="right:40px;top:20px;animation-delay:.15s">👑</span><span class="stk" style="left:44%;top:22px;animation-delay:.3s">💛</span>
+          <span class="stk" style="left:30px;top:16px">🎉</span><span class="stk" style="left:188px;top:20px;animation-delay:.15s">👑</span><span class="stk" style="left:46%;top:22px;animation-delay:.3s">💛</span>
         </div>
-        <div style="padding:16px 18px;font-size:14px;line-height:1.7"><span id="ctx">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</span><div class="tags" style="margin-top:10px">${['#인생네컷', '#스토리캡처', '#신라편'].map((t) => `<span class="on">${t}</span>`).join('')}</div></div>
+        <div style="padding:12px 18px;font-size:14px;line-height:1.6"><span id="ctx">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</span><div class="tags" id="ptags" style="margin-top:8px"></div></div>
       </div>
-      <div class="card a-up d3" style="padding:20px;display:flex;flex-direction:column;gap:18px">
-        <div><div class="boxh">1. 불러오기 <small>학습 기록에서 바로 연동</small></div><div class="attach" style="margin-top:10px"><button class="on" data-t="atCut"><i>📸</i>내 인생네컷<small class="muted">6장</small></button><button class="on" data-t="atStory"><i>🎬</i>스토리 캡처<small class="muted">4장</small></button><button><i>🎓</i>수료증<small class="muted">1장</small></button></div></div>
-        <div><div class="boxh">2. 이모지 스티커 <small>눌러서 붙이기</small></div><div class="emos" style="margin-top:10px">${EMO.map((e, i) => `<button class="${[0, 1, 2].includes(i) ? 'on' : ''}">${e}</button>`).join('')}</div></div>
-        <div><div class="boxh">3. 글 쓰기</div><textarea class="ta" id="cta" style="margin-top:10px;min-height:76px;font-size:14px">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</textarea></div>
-        <div><div class="boxh">4. 해시태그</div><div class="tags" style="margin-top:10px">${['#인생네컷', '#스토리캡처', '#신라편', '#학습후기', '#보드게임'].map((t, i) => `<span class="${i < 3 ? 'on' : ''}">${t}</span>`).join('')}</div></div>
-        <a class="btn" href="#P-01">게시하기</a><p class="muted" style="font-size:12px;margin-top:-8px">실명·얼굴 사진은 올릴 수 없어요 · 선생님이 게시판을 관리해요</p>
+      <div class="card cpanel a-up d3">
+        <div><div class="boxh">1. 내 인생네컷 고르기 <small>1~6차시에 모은 6장</small></div><div class="mycuts">${MYCUTS.map(([im, c, t], i) => `<button class="${i === 5 ? 'on' : ''}" data-i="${i}"><i style="background-image:url(${IMG}${im}.jpg)"></i><b>${c}</b><small>${t}</small></button>`).join('')}</div>
+          <div class="attach2"><button class="on" data-t="atStory">🎬 스토리 캡처 함께 올리기</button><button data-t="cert">🎓 수료증 붙이기</button></div></div>
+        <div><div class="boxh">2. 인생네컷 프레임 <small>나라 색 테두리 + 날짜·장소 문구</small></div><div class="frames">${FRAMES.map(([t, b, f], i) => `<button class="${i === 3 ? 'on' : ''}" data-b="${b}" data-f="${f}"><span style="background:${b}"></span>${t}</button>`).join('')}</div></div>
+        <div><div class="boxh">3. 이모지 스티커 <small>눌러서 붙이기</small></div><div class="emos">${EMO.slice(0, 8).map((e, i) => `<button class="${[0, 1, 2].includes(i) ? 'on' : ''}">${e}</button>`).join('')}</div></div>
+        <div><div class="boxh">4. 글 쓰기</div><textarea class="ta" id="cta">기벌포까지 정복! 문무왕이랑 인생네컷 찍었다 📸 김춘추 대사도 같이 남겨 둠</textarea></div>
+        <div><div class="boxh">5. 해시태그 <small>직접 입력하고 Enter</small></div><div class="taginput"><span class="chips" id="tchips"></span><input id="tagin" placeholder="#태그 입력" maxlength="12"></div><div class="tags sug">${['#학습후기', '#보드게임', '#삼국통일'].map((t) => `<span>${t}</span>`).join('')}</div></div>
+        <a class="btn" href="#P-01" style="justify-content:center">게시하기</a>
       </div>
     </div></div>${fab()}`,
   init() {
-    const cv = $('#cv');
+    const cv = $('#cv'); let tags = ['#인생네컷', '#신라편', '#기벌포'];
+    const drawTags = () => { $('#tchips').innerHTML = tags.map((t, i) => `<span>${t}<button data-x="${i}" aria-label="${t} 지우기">×</button></span>`).join(''); $('#ptags').innerHTML = tags.map((t) => `<span class="on">${t}</span>`).join(''); $$('#tchips [data-x]').forEach((b) => b.onclick = () => { tags.splice(+b.dataset.x, 1); drawTags(); }); };
+    const addTag = (v) => { v = v.trim().replace(/\s+/g, ''); if (!v) return; if (!v.startsWith('#')) v = '#' + v; if (!tags.includes(v) && tags.length < 6) tags.push(v); drawTags(); };
+    $('#tagin').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addTag(e.target.value); e.target.value = ''; } };
+    $$('.sug span').forEach((t) => t.onclick = () => addTag(t.textContent));
+    drawTags();
     const addStk = (e) => { const s = document.createElement('span'); s.className = 'stk'; s.textContent = e; s.style.left = 10 + Math.random() * 75 + '%'; s.style.top = 10 + Math.random() * 70 + '%'; cv.appendChild(s); };
     $$('.emos button').forEach((b) => b.onclick = () => { b.classList.add('on'); addStk(b.textContent); });
-    $$('.attach button').forEach((b) => b.onclick = () => { b.classList.toggle('on'); const t = b.dataset.t && $('#' + b.dataset.t); if (t) t.style.display = b.classList.contains('on') ? '' : 'none'; });
+    $$('.mycuts button').forEach((b) => b.onclick = () => { $$('.mycuts button').forEach((x) => x.classList.toggle('on', x === b)); const [im, c, t] = MYCUTS[+b.dataset.i]; const ci = $('#cutImg'); ci.src = IMG + im + '.jpg'; $('#cutCap').textContent = `${c} · ${t}`; const f = $('#atCut'); f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); });
+    $$('.frames button').forEach((b) => b.onclick = () => { $$('.frames button').forEach((x) => x.classList.toggle('on', x === b)); $('#atCut').style.setProperty('--fb', b.dataset.b); $('#atCut').style.setProperty('--ft', b.dataset.f); });
+    $$('.attach2 button').forEach((b) => b.onclick = () => { b.classList.toggle('on'); const t = $('#' + b.dataset.t); if (t) t.style.display = b.classList.contains('on') ? '' : 'none'; });
     $('#cta').oninput = (e) => { $('#ctx').textContent = e.target.value; };
-    $$('.compose .tags span').forEach((t) => t.onclick = () => t.classList.toggle('on'));
-    window.__demoCompose = async () => { for (const i of [3, 4, 9]) { $$('.emos button')[i].click(); await wait(500); } };
+    window.__demoCompose = async () => { $$('.mycuts button')[1].click(); await wait(700); $$('.mycuts button')[5].click(); await wait(600); $$('.frames button')[0].click(); await wait(500); $$('.frames button')[3].click(); await wait(500); for (const i of [3, 6]) { $$('.emos button')[i].click(); await wait(400); } const ti = $('#tagin'); for (const ch of '문무왕') { ti.value += ch; await wait(150); } addTag(ti.value); ti.value = ''; await wait(900); };
   }
 };
 
@@ -843,8 +876,8 @@ const STU = [['하늘', '6차시 · 자기성찰', 100, '85%', '정시 6 · 지�
 S['T-02'] = {
   html: () => `${theader('stu')}<div class="page">
     <div style="display:flex;align-items:flex-end;justify-content:space-between" class="a-up"><div><span class="pill dark">● 6차시 실시간 수업 진행 중 · 32분 경과</span><h1 class="h1" style="margin-top:10px">학생별 현황</h1></div><div style="display:flex;gap:8px"><button class="btn line sm">지각·미제출만 보기</button><button class="btn sm">학부모 안내 내보내기</button></div></div>
-    <div class="card a-up d2" style="padding:18px 20px 8px;margin-top:20px"><div class="boxh">학습자별 진행 · 평가 <small>정답률은 첫 시도 기준 · 이름 대신 닉네임으로 표시</small></div>
-      <table class="tb" style="margin-top:8px"><thead><tr><th>닉네임</th><th>현재 위치</th><th>전체 진행률</th><th>땅따먹기 정답률</th><th>차시 제출</th><th>자기성찰</th></tr></thead><tbody>
+    <div class="card a-up d2" style="padding:18px 20px 8px;margin-top:20px"><div class="boxh">학습자별 진행 · 평가 <small>정답률은 첫 시도 기준 · 학생이 아바타에 정한 이름으로 표시</small></div>
+      <table class="tb" style="margin-top:8px"><thead><tr><th>이름</th><th>현재 위치</th><th>전체 진행률</th><th>땅따먹기 정답률</th><th>차시 제출</th><th>자기성찰</th></tr></thead><tbody>
       ${STU.map(([n, s, pr, r, sub, c, rf]) => `<tr><td><span class="nick">${ph3(STU.findIndex((x) => x[0] === n))}${n}</span></td><td>${s}</td><td><span style="display:inline-flex;align-items:center;gap:8px"><span class="pbar" style="width:90px;display:inline-block"><i style="width:${pr}%"></i></span>${pr}%</span></td><td>${r}</td><td><span class="st ${c}">${sub}</span></td><td><span class="st ${rf === '제출' ? 'g' : rf === '작성 중' ? 'y' : 'n'}">${rf}</span></td></tr>`).join('')}</tbody></table></div>
     </div>`
 };
