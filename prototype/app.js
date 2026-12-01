@@ -9,7 +9,7 @@ if (CAP) document.documentElement.classList.add('cap');
 const wait = (ms) => new Promise((r) => setTimeout(r, CAP ? 0 : ms));
 
 /* ---------- 공통 조각 ---------- */
-const NAV = [['learn', '학습공간', 'W-01'], ['act', '활동마당', 'M-01'], ['dex', '역사도감', 'D-01'], ['notice', '알림마당', 'N-01'], ['res', '자료마당', 'K-01'], ['teacher', '교사용', 'T-01']];
+const NAV = [['learn', '학습공간', 'W-01'], ['act', '활동마당', 'M-01'], ['dex', '역사도감', 'D-01'], ['notice', '알림마당', 'N-01'], ['res', '자료마당', 'K-01']];
 const NAVKEY = { learn: 'learn', map: 'act', board: 'act', dex: 'dex', feed: 'notice', notice: 'notice', res: 'res' };
 const ICO_SCH = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const ICO_MENU = `<svg viewBox="0 0 24 24" fill="#fff">${[5, 12, 19].map((y) => [5, 12, 19].map((x) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')).join('')}</svg>`;
@@ -20,6 +20,7 @@ const header = (on, tr = false) => `
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
     <div class="me"><img src="${IMG}av_face.jpg" alt="">하늘</div>
+    <a class="mode" href="../index.html">학생용 · 모드 전환</a>
   </div>
   <a class="sq s" href="#N-01" aria-label="검색">${ICO_SCH}</a><a class="sq m" href="#H-02" aria-label="전체 메뉴">${ICO_MENU}</a>
 </header>`;
@@ -36,7 +37,7 @@ const theader = (on) => `
 <header class="hd teacher">
   <a class="logo" href="#T-01"><img src="${IMG}logo.png" alt="Historia" style="display:inline;height:26px"><span class="tbadge">교사용</span></a>
   <nav>${[['dash', '학습 통계', 'T-01'], ['stu', '학생별 현황', 'T-02'], ['fb', '자기성찰 피드백', 'T-03'], ['b', '게시판 관리', 'P-01']].map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
-  <div class="right"><span>3학년 2반 · 24명</span><div class="me"><img src="${IMG}teacher-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
+  <div class="right"><span>3학년 2반 · 24명</span><a class="mode" href="../index.html">교사용 · 모드 전환</a><div class="me"><img src="${IMG}teacher-face.jpg" alt="" style="border-color:var(--ink)">김 선생님</div></div>
 </header>`;
 const fab = () => `<button class="fab" onclick="location.hash='C-01'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>AI 챗봇</button>`;
 const ph = (name, cls = '') => `<div class="ph-person ${cls}"><span class="lb">${name} 일러스트 자리</span><svg viewBox="0 0 120 120"><path fill="#9c8656" d="M60 18l7 10 9-8 2 12H42l2-12 9 8z"/><circle cx="60" cy="48" r="16" fill="#9c8656"/><path fill="#9c8656" d="M22 120c2-28 18-44 38-44s36 16 38 44z"/></svg></div>`;
@@ -689,7 +690,7 @@ S['B-01'] = {
         ${locked ? `<div style="flex:1;display:grid;place-items:center;text-align:center"><div><div style="font-size:54px">🔒</div><h3 style="font-size:22px;margin-top:10px">보드게임은 선생님이 열어 줘요</h3><p class="muted" style="margin-top:8px;line-height:1.6">그동안 도감을 둘러보거나<br>지난 이야기를 다시 볼 수 있어요.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><a class="btn ghost sm" href="#D-01">도감 둘러보기</a><a class="btn ghost sm" href="#L-01">지난 이야기</a></div></div></div>`
         : `<div class="boxh">선생님이 게임을 열었어요 <span class="pill" style="background:#ecfbf2;color:var(--ok)">● 4팀 모두 입장</span></div>
         <div style="flex:1;display:grid;place-items:center"><div style="text-align:center"><div class="muted" style="font-size:14px;font-weight:700">모든 팀이 함께 시작해요</div><div class="count" id="cnt">00:12</div><div class="muted" style="font-size:13px">제한 시간 25분 · 시간이 끝나면 코인 순으로 순위</div></div></div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${TEAMS.map(([n, c], i) => `<div style="padding:12px;border-radius:12px;background:var(--soft);text-align:center;font-weight:800;font-size:13px"><i style="display:block;width:22px;height:22px;border-radius:50%;background:${c};margin:0 auto 6px"></i>${n}<small style="display:block;color:var(--ok);font-size:11px">준비 완료</small></div>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${TEAMS.map(([n, c], i) => `<div style="padding:12px;border-radius:0;background:var(--soft);text-align:center;font-weight:800;font-size:13px"><i style="display:block;width:22px;height:22px;border-radius:50%;background:${c};margin:0 auto 6px"></i>${n}<small style="display:block;color:var(--ok);font-size:11px">준비 완료</small></div>`).join('')}</div>
         <a class="btn" href="#B-02" style="margin-top:16px">준비 완료 ✓</a>`}
       </div>
     </div></div>${fab()}`;
@@ -748,8 +749,8 @@ S['B-05'] = {
   <div class="modal" style="left:auto;right:28px;top:auto;bottom:24px;transform:none;width:430px;animation:up .6s var(--ease) both">
     <span class="pill" style="background:#efe8ff;color:#6b3fd4">👀 관전 퀴즈 · 4팀</span>
     <h3 style="font-size:19px">4팀은 코인을 모두 잃었어요.<br>관전 퀴즈 3개를 연속으로 맞히면<br>300냥을 받고 돌아올 수 있어요!</h3>
-    <div style="display:flex;gap:6px;margin-top:14px;align-items:center;font-size:13px;font-weight:700">연속 정답 <span style="display:flex;gap:4px">${[1, 1, 0].map((o) => `<i style="width:28px;height:8px;border-radius:9px;background:${o ? 'var(--ok)' : 'var(--soft2)'}"></i>`).join('')}</span> 2 / 3</div>
-    <div style="margin-top:16px;padding:16px;border-radius:16px;background:var(--soft);font-size:16px;font-weight:800;line-height:1.5">고구려가 나당 연합군에 멸망한 해는 668년이다.</div>
+    <div style="display:flex;gap:6px;margin-top:14px;align-items:center;font-size:13px;font-weight:700">연속 정답 <span style="display:flex;gap:4px">${[1, 1, 0].map((o) => `<i style="width:28px;height:8px;border-radius:0;background:${o ? 'var(--ok)' : 'var(--soft2)'}"></i>`).join('')}</span> 2 / 3</div>
+    <div style="margin-top:16px;padding:16px;border-radius:0;background:var(--soft);font-size:16px;font-weight:800;line-height:1.5">고구려가 나당 연합군에 멸망한 해는 668년이다.</div>
     <div class="opts" style="margin-top:12px"><button class="opt" style="justify-content:center;font-size:24px;color:var(--ok)">O</button><button class="opt" style="justify-content:center;font-size:24px;color:var(--bad)">X</button></div>
     <p class="muted" style="font-size:12px;margin-top:10px">관전 퀴즈 점수는 순위에 들어가지 않아요 · 도감을 보면서 풀어도 돼요</p>
   </div>`
@@ -799,7 +800,7 @@ S['R-02'] = {
       <div class="wq">${WQ.slice(0, 4).map(([m, q, a, r, ex, star], i) => { const und = i === 3 || i === 2; const why = [1, 1, -1, -1][i]; return `<div class="wqi d${i + 1}" style="grid-template-columns:1fr auto"><div><div class="meta">${m}</div><h4>${q} <span class="muted" style="font-weight:600">→ ${r}</span></h4>${und ? '' : `<div class="chk">${reasons.map((t, k) => `<label class="${k === why ? 'on' : ''}"><span class="bx">${k === why ? '✓' : ''}</span>${t}</label>`).join('')}</div>`}</div><div class="seg"><button class="${und ? 'on' : ''}">이제 이해함</button><button class="${und ? '' : 'on warn2'}">아직 헷갈림</button></div></div>`; }).join('')}
         <p class="muted a-up d6" style="font-size:12.5px">'아직 헷갈림'을 고른 문제는 관련 도감 항목으로 이어져요.</p>
       </div>
-      <div class="goal a-up d3"><b style="font-size:15px">하위목표별 점검</b>${[['나는 김춘추·김유신·계백·남생·문무왕이 한 일을 통일 과정의 사건과 연결할 수 있다.', 0], ['나는 삼국의 성장부터 통일까지 주요 인물·사건·유물에 관한 질문에 답할 수 있다.', 1], ['나는 나당 동맹부터 676년 삼국 통일까지 다섯 사건을 순서와 원인·결과에 맞게 정리할 수 있다.', 0]].map(([t, v]) => `<div style="padding:12px;border-radius:14px;background:#fff"><p>${t}</p><div class="seg" style="margin-top:8px">${['잘함', '보통', '다시 볼래요'].map((x, k) => `<button class="${k === v ? 'on' : ''}">${x}</button>`).join('')}</div></div>`).join('')}<a class="btn" href="#R-03">다음 →</a></div>
+      <div class="goal a-up d3"><b style="font-size:15px">하위목표별 점검</b>${[['나는 김춘추·김유신·계백·남생·문무왕이 한 일을 통일 과정의 사건과 연결할 수 있다.', 0], ['나는 삼국의 성장부터 통일까지 주요 인물·사건·유물에 관한 질문에 답할 수 있다.', 1], ['나는 나당 동맹부터 676년 삼국 통일까지 다섯 사건을 순서와 원인·결과에 맞게 정리할 수 있다.', 0]].map(([t, v]) => `<div style="padding:12px;border-radius:0;background:#fff"><p>${t}</p><div class="seg" style="margin-top:8px">${['잘함', '보통', '다시 볼래요'].map((x, k) => `<button class="${k === v ? 'on' : ''}">${x}</button>`).join('')}</div></div>`).join('')}<a class="btn" href="#R-03">다음 →</a></div>
     </div></div>${fab()}`,
   init() { $$('.seg').forEach((s) => s.querySelectorAll('button').forEach((b) => b.onclick = () => { s.querySelectorAll('button').forEach((x) => x.classList.remove('on', 'warn2')); b.classList.add('on'); if (b.textContent.includes('헷갈림')) b.classList.add('warn2'); })); $$('.chk label').forEach((l) => l.onclick = () => { l.classList.toggle('on'); l.querySelector('.bx').textContent = l.classList.contains('on') ? '✓' : ''; }); }
 };
@@ -872,7 +873,7 @@ S['P-01'] = {
       <div class="side a-up d1"><a class="on" href="#P-01">🏠 홈</a><a href="#P-01">👤 내 피드</a><div style="font-size:12px;color:var(--mute);font-weight:700;margin:12px 14px 4px">해시태그</div><a href="#P-01">#인생네컷</a><a href="#P-01">#스토리캡처</a><a href="#P-01">#학습후기</a></div>
       <div class="posts">
         <div class="post d2"><div class="h">${ph3(0)}<div>하늘<small>#인생네컷 · 방금 전</small></div></div><div class="img two"><div style="background-image:url(${IMG}cut2.jpg)"></div><div style="background-image:url(${IMG}cut3.jpg)"></div></div><div class="tx">문무왕이랑 기벌포에서 한 컷 📸 드디어 6장 다 모았다!</div><div class="ac"><span class="lk"><span class="heart">♥</span> 12</span><span>💬 3</span></div></div>
-        <div class="post d3"><div class="h">${ph3(2)}<div>바람<small>#스토리캡처 · 10분 전</small></div></div><div class="img" style="background-image:url(${IMG}palace.jpg);height:220px;position:relative"><div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:80%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.95);font-weight:800;color:var(--bad)">⚠ 역사가 바뀌려 하고 있어!</div></div><div class="tx">이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남</div><div class="ac"><span class="lk">♥ 15</span><span>💬 6</span></div></div>
+        <div class="post d3"><div class="h">${ph3(2)}<div>바람<small>#스토리캡처 · 10분 전</small></div></div><div class="img" style="background-image:url(${IMG}palace.jpg);height:220px;position:relative"><div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:80%;padding:12px 16px;border-radius:0;background:rgba(255,255,255,.95);font-weight:800;color:var(--bad)">⚠ 역사가 바뀌려 하고 있어!</div></div><div class="tx">이 경고 처음 봄ㅋㅋ 김춘추한테 혼자 싸우자고 했다가 혼남</div><div class="ac"><span class="lk">♥ 15</span><span>💬 6</span></div></div>
       </div>
       <div class="side a-up d3" style="gap:14px"><a class="btn" href="#P-02">＋ 새 게시물 올리기</a><div class="hot"><b style="font-size:14px">🔥 우리 반 인기 게시물</b>${[['cut2', '별빛', '황산벌 선택지에서 두 번 틀렸는데…', 8], ['cut3', '바람', '역사가 바뀌려 하고 있어!!', 15], ['cut1', '새벽', '수료증 받았다 🎓', 11]].map(([im, n, t, k]) => `<div><i style="background-image:url(${IMG}${im}.jpg)"></i><div>${t}<small>${n} · ♥ ${k}</small></div></div>`).join('')}</div></div>
     </div></div>${fab()}`
@@ -930,7 +931,7 @@ S['T-01'] = {
         ${[['0차시', 100], ['1차시', 100], ['2차시', 96], ['3차시', 92], ['4차시', 92], ['5차시', 88], ['6차시', 46]].map(([t, v], i) => `<div class="prow"><span>${t}</span><span class="pb"><i style="width:${v}%;${i === 6 ? 'background:var(--silla)' : ''}"></i></span><b style="text-align:right">${v}%</b></div>`).join('')}
         <div class="muted" style="font-size:12px;margin-top:10px">6차시는 실시간 수업 진행 중 · 마감 12월 7일</div></div>
       <div class="card a-up d4" style="padding:18px 20px"><div class="boxh">차시별 제출 현황 <small>정시 · 지각 · 미제출 (24명)</small></div>
-        ${[['1차시', 22, 2], ['2차시', 21, 2], ['3차시', 17, 5], ['4차시', 19, 3], ['5차시', 18, 3]].map(([t, a, b]) => `<div class="prow" style="grid-template-columns:52px 1fr 70px"><span>${t}</span><span class="stack"><i style="width:${a / 24 * 100}%;background:var(--ink)"></i><i style="width:${b / 24 * 100}%;background:#f0b64a"></i></span><small class="muted" style="text-align:right">${a}·${b}·${24 - a - b}</small></div>`).join('')}
+        ${[['1차시', 22, 2], ['2차시', 21, 2], ['3차시', 17, 5], ['4차시', 19, 3], ['5차시', 18, 3]].map(([t, a, b]) => `<div class="prow" style="grid-template-columns:52px 1fr 70px"><span>${t}</span><span class="stack"><i style="width:${a / 24 * 100}%;background:var(--brand)"></i><i style="width:${b / 24 * 100}%;background:#f0b64a"></i></span><small class="muted" style="text-align:right">${a}·${b}·${24 - a - b}</small></div>`).join('')}
         <div class="lgd"><span style="--c:var(--ink)">정시</span><span style="--c:#f0b64a">지각 제출</span><span style="--c:var(--soft2)">미제출</span></div></div>
       <div class="card a-up d5" style="padding:18px 20px"><div class="boxh">하위목표 달성률 <small>자기성찰 · 퀴즈 결과 종합</small></div>
         ${[['인물과 통일 과정 사건 연결', 82], ['삼국 시대 전체 질문에 답하기', 76], ['다섯 사건 순서·원인과 결과', 71]].map(([t, v], i) => `<div class="prow" style="grid-template-columns:200px 1fr 44px"><span>${i + 1}. ${t}</span><span class="pb"><i style="width:${v}%"></i></span><b style="text-align:right">${v}%</b></div>`).join('')}</div>

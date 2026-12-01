@@ -3,98 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>히스토리아 · 광개토대왕</title>
-  <meta name="description" content="스크롤로 따라가는 광개토대왕 이야기">
+  <title>히스토리아 · 학생용 / 교사용 선택</title>
+  <meta name="description" content="중학교 3학년 역사② 삼국 시대 원격 학습 플랫폼 히스토리아">
   <meta name="theme-color" content="#2F4A3E">
-  <link rel="preload" as="image" href="assets/hero-poster.jpg">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("prototype/assets/font/PretendardVariable.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+    :root { --brand: #2F4A3E; --brand2: #24392F; --red: #8E2F27; --accent: #B8733D; --ink: #1b1f1d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--ink); letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; background: #1d2622; }
+    a { color: inherit; text-decoration: none; }
+    .top { position: fixed; inset: 0 0 auto 0; z-index: 5; height: 64px; display: flex; align-items: center; padding: 0 32px; background: #fff; border-bottom: 1px solid #e4e2dc; }
+    .top img { height: 26px; display: block; }
+    .top span { margin-left: 18px; padding-left: 18px; border-left: 1px solid #d6d6d0; font-size: 15px; font-weight: 700; }
+    .top .r { margin-left: auto; font-size: 13px; color: #6f7671; border: 0; font-weight: 500; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; height: 100svh; padding-top: 64px; }
+    .side { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 clamp(28px, 6vw, 96px) clamp(40px, 9vh, 96px); color: #fff; }
+    .side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,.8,.24,1); }
+    .side::after { content: ""; position: absolute; inset: 0; transition: background .4s; }
+    .side.s::after { background: linear-gradient(0deg, rgba(36,57,47,.95) 0%, rgba(36,57,47,.55) 55%, rgba(36,57,47,.25) 100%); }
+    .side.t::after { background: linear-gradient(0deg, rgba(29,38,34,.96) 0%, rgba(29,38,34,.65) 55%, rgba(29,38,34,.35) 100%); }
+    .side > :not(img) { position: relative; z-index: 2; }
+    .side:hover img { transform: scale(1.04); }
+    .kick { display: inline-block; width: max-content; font-size: 14px; font-weight: 700; border-left: 3px solid var(--accent); padding-left: 12px; letter-spacing: .02em; }
+    .side h1 { font-size: clamp(40px, 4.6vw, 72px); font-weight: 300; letter-spacing: -0.04em; line-height: 1.1; margin-top: 18px; }
+    .side h1 b { font-weight: 800; }
+    .side p { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.7; margin-top: 18px; color: rgba(255,255,255,.85); max-width: 520px; }
+    .side ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .side li { font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.45); padding: 5px 12px; }
+    .go { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; margin-top: 34px; width: max-content; font-size: 17px; font-weight: 800; transition: background .2s; }
+    .s .go { background: var(--accent); color: #fff; }
+    .s .go:hover { background: #a5652f; }
+    .t .go { background: #fff; color: var(--brand2); }
+    .t .go:hover { background: #eceae4; }
+    .side + .side { border-left: 1px solid rgba(255,255,255,.18); }
+    .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: 40px; display: flex; align-items: center; justify-content: center; gap: 24px; font-size: 12px; color: rgba(255,255,255,.6); background: rgba(29,38,34,.85); }
+    .foot a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) {
+      .split { grid-template-columns: 1fr; height: auto; }
+      .side { min-height: 70vh; }
+      .side + .side { border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
+      .top span { display: none; }
+      .foot { position: static; }
+    }
+  </style>
 </head>
 <body>
-
-  <header class="header">
-    <a href="#top" aria-label="히스토리아 홈"><img class="logo" src="assets/logo.png" alt="히스토리아"></a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="prototype/index.html#W-01">학습공간</a>
-      <a href="prototype/index.html#M-01">활동마당</a>
-      <a href="prototype/index.html#D-01">역사도감</a>
-      <a href="prototype/index.html#N-01">알림마당</a>
-      <a href="prototype/index.html#K-01">자료마당</a>
-      <a href="prototype/index.html#T-01">교사용</a>
-    </nav>
-    <div class="util"><a href="prototype/index.html#H-01">로그인</a><i></i><a href="#menus">둘러보기</a></div>
-    <a class="sq sq--s" href="prototype/index.html#N-01" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-    <a class="sq sq--m" href="prototype/index.html#H-02" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></a>
+  <header class="top">
+    <img src="assets/logo.png" alt="Historia">
+    <span>중학교 3학년 역사② · 삼국 시대 원격 학습</span>
+    <span class="r">어떤 화면으로 들어갈까요?</span>
   </header>
 
-  <!-- 스크롤 영상 히어로: 높이 = 스크롤 길이 (style.css --hero-length) -->
-  <section class="hero" id="top" aria-label="광개토대왕 인트로 영상">
-    <div class="stage" id="stage">
-      <!-- src 는 main.js 가 화면/회선에 맞춰 넣습니다 (hero-720 / hero-480) -->
-      <video id="heroVideo" muted playsinline webkit-playsinline preload="auto"
-             poster="assets/hero-poster.jpg" disablepictureinpicture disableremoteplayback
-             aria-hidden="true" tabindex="-1"></video>
-      <img class="still" id="heroStill" src="assets/hero-poster.jpg" alt="투구를 쓴 광개토대왕의 얼굴 클로즈업" hidden>
-
-      <div class="placeholder" id="placeholder" hidden>
-        <strong>영상을 불러오지 못했어요</strong>
-        <span>assets/hero-720.mp4 경로를 확인하거나 로컬 서버로 열어 주세요</span>
-      </div>
-
-      <div class="shade"></div>
-      <div id="captions"></div>
-
-      <div class="scroll-hint" data-in="-1" data-out="0.05">
-        <span id="scrollHintText"></span>
-        <svg width="20" height="28" viewBox="0 0 20 28" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5" fill="none" stroke="#fff" stroke-width="2"/><circle class="scroll-hint__dot" cx="10" cy="9" r="2.5" fill="#fff"/></svg>
-      </div>
-
-      <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
-
-      <div class="loader" id="loader" role="status" aria-live="polite">
-        <div class="loader__ring" aria-hidden="true"></div>
-        <p><span id="loaderText"></span> <b id="loaderPct">0%</b></p>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <section class="section intro" id="intro">
-      <div class="intro__text">
-        <p class="eyebrow" data-k="intro.eyebrow"></p>
-        <h2 data-k="intro.title"></h2>
-        <div class="intro__body" id="introBody"></div>
-      </div>
-      <dl class="facts" id="introFacts"></dl>
-    </section>
-
-    <section class="section" id="conquests">
-      <p class="eyebrow" data-k="conquests.eyebrow"></p>
-      <h2 data-k="conquests.title"></h2>
-      <ol class="conquest-grid" id="conquestList"></ol>
-    </section>
-
-    <section class="section" id="timeline">
-      <p class="eyebrow" data-k="timeline.eyebrow"></p>
-      <h2 data-k="timeline.title"></h2>
-      <ol class="timeline" id="timelineList"></ol>
-    </section>
-
-    <section class="section menus" id="menus">
-      <div class="menus__head">
-        <h2 data-k="menus.title"></h2>
-        <p data-k="menus.lead"></p>
-      </div>
-      <div class="menus__grid" id="menuGrid"></div>
-    </section>
+  <main class="split">
+    <a class="side s" href="prototype/index.html#H-01" aria-label="학생용으로 시작하기">
+      <img src="assets/hero-poster.jpg" alt="">
+      <span class="kick">학생용 · Student</span>
+      <h1><b>Historia</b><br>시간 여행 시작하기</h1>
+      <p>역사 인물과 대화하고, 지도를 넓히고, 팀과 함께 삼국 통일의 순간을 지켜 내요.</p>
+      <ul><li>대화형 스토리</li><li>땅따먹기</li><li>팀 대항 보드게임</li><li>역사도감</li><li>게시판</li></ul>
+      <span class="go">학생으로 시작하기 →</span>
+    </a>
+    <a class="side t" href="prototype/index.html#T-01" aria-label="교사용으로 시작하기">
+      <img src="prototype/assets/img/palace.jpg" alt="">
+      <span class="kick">교사용 · Teacher</span>
+      <h1><b>Historia</b><br>수업 관리하기</h1>
+      <p>학급의 차시별 진도와 퀴즈 결과를 확인하고, 자기성찰에 서술형 피드백을 남겨요.</p>
+      <ul><li>학습 통계</li><li>학생별 현황</li><li>자기성찰 피드백</li><li>게시판 관리</li></ul>
+      <span class="go">교사로 시작하기 →</span>
+    </a>
   </main>
 
-  <footer class="footer">
-    <img src="assets/logo.png" alt="히스토리아">
-    <span data-k="footer"></span>
+  <footer class="foot">
+    <span>Historia · 원격교육론 팀 프로젝트 프로토타입</span>
+    <a href="landing.html">광개토대왕 스크롤 영상 소개 보기</a>
   </footer>
-
-  <script src="content.js"></script>
-  <script src="main.js"></script>
 </body>
 </html>
