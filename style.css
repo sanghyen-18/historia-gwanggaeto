@@ -136,32 +136,22 @@ html.is-static .loader { display: none; }
   .scroll-hint__dot, .loader__ring { animation: none; }
 }
 
-/* ===== 홈페이지 디자인 v2 (2026-12) — prototype/ 과 같은 헤더·색 ===== */
-:root { --brand: #2F4A3E; --brand-2: #24392F; --brand-red: #8E2F27; --accent: #B8733D; --goguryeo: #8E2F27; --header-h: 64px; }
-.header { padding: 0 0 0 32px; gap: 0; justify-content: flex-start; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid #e4e2dc; }
-.logo { height: 26px; margin-right: 44px; }
-.nav { gap: 30px; }
-.nav a { padding: 0; border-radius: 0; height: 64px; display: flex; align-items: center; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+/* ===== 디자인 수정 (2026-12) — 구성은 그대로, 모양·색만 통일 ===== */
+:root { --brand: #2F4A3E; --accent: #B8733D; --goguryeo: #8E2F27; }
+.header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid #e4e2dc; }
+.nav a { font-weight: 700; color: var(--ink); }
 .nav a:hover { background: none; color: var(--brand); }
-.util { margin-left: auto; margin-right: 22px; display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--ink-3); }
-.util i { width: 1px; height: 11px; background: currentColor; opacity: .4; }
-.sq { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.sq svg { width: 22px; height: 22px; }
-.sq--s { background: #1d2622; } .sq--m { background: var(--brand); }
-.eyebrow { color: #fff; border-left: 3px solid var(--accent); padding-left: 12px; font-size: clamp(14px, 1.1vw, 17px); }
+.btn-dark { background: var(--brand); }
+.eyebrow { color: #fff; border-left: 3px solid var(--accent); padding-left: 12px; }
 .section > .eyebrow, .intro .eyebrow { color: var(--accent); border: 0; padding: 0; }
-.btn-light { border-radius:0; background: var(--accent); color: #fff; height: 56px; }
+.btn-light { background: var(--accent); color: #fff; }
 .btn-light:hover { background: #a5652f; }
+.progress__bar, .loader__ring { border-top-color: #fff; }
 .progress__bar { background: var(--accent); }
 .loader b { color: var(--accent); }
 :focus-visible { outline-color: var(--accent); }
-.section h2 { font-weight: 300; letter-spacing: -0.03em; }
-.menus__head h2 { color: var(--ink); }
-.card { border-radius: 0; background: #fff; }
-.card__img { border-radius: 0; }
-.card__body { padding: 16px 2px 8px; }
-.card__body h3 { font-size: 20px; color: var(--brand); }
-.conquest-grid li, .facts div { border-radius: 0; background: #f7f5f0; }
+.card { background: #f7f5f0; }
+.card__body h3 { color: var(--brand); }
+.conquest-grid li, .facts div { background: #f7f5f0; }
 .footer { background: #1d2622; color: rgba(255,255,255,.6); border: 0; }
-.footer img { filter: brightness(0) invert(1); opacity: .85; height: 22px; }
-@media (max-width: 860px) { .util { display: none; } .header { padding-right: 0; } }
+.footer img { filter: brightness(0) invert(1); opacity: .85; }
