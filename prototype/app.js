@@ -9,16 +9,29 @@ if (CAP) document.documentElement.classList.add('cap');
 const wait = (ms) => new Promise((r) => setTimeout(r, CAP ? 0 : ms));
 
 /* ---------- 공통 조각 ---------- */
-const NAV = [['learn', '학습공간', 'L-01'], ['map', '땅따먹기', 'M-01'], ['board', '보드게임', 'B-01'], ['feed', '게시판', 'P-01'], ['dex', '도감', 'D-01']];
-const header = (on) => `
-<header class="hd">
+const NAV = [['learn', '학습공간', 'W-01'], ['act', '활동마당', 'M-01'], ['dex', '역사도감', 'D-01'], ['notice', '알림마당', 'N-01'], ['res', '자료마당', 'K-01'], ['teacher', '교사용', 'T-01']];
+const NAVKEY = { learn: 'learn', map: 'act', board: 'act', dex: 'dex', feed: 'notice', notice: 'notice', res: 'res' };
+const ICO_SCH = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const ICO_MENU = `<svg viewBox="0 0 24 24" fill="#fff">${[5, 12, 19].map((y) => [5, 12, 19].map((x) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')).join('')}</svg>`;
+const header = (on, tr = false) => `
+<header class="hd${tr ? ' tr' : ''}">
   <a class="logo" href="#H-01"><img src="${IMG}logo.png" alt="Historia"></a>
-  <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === on ? 'on' : ''}">${t}</a>`).join('')}</nav>
+  <nav>${NAV.map(([k, t, h]) => `<a href="#${h}" class="${k === (NAVKEY[on] || on) ? 'on' : ''}">${t}</a>`).join('')}</nav>
   <div class="right">
     <div class="prog">전체 진행률 <span class="bar"><i style="width:83%"></i></span><b>83%</b></div>
     <div class="me"><img src="${IMG}av_face.jpg" alt="">하늘</div>
   </div>
+  <a class="sq s" href="#N-01" aria-label="검색">${ICO_SCH}</a><a class="sq m" href="#H-02" aria-label="전체 메뉴">${ICO_MENU}</a>
 </header>`;
+/* 공통: 오른쪽 빠른 메뉴 · 푸터 · 하위 페이지 틀 */
+const qbar = () => `<div class="qbar"><div class="t">빠른<br>메뉴</div><a href="#H-02">오늘의 학습</a><a href="#M-01">땅따먹기</a><a href="#D-01">역사도감</a><a href="#P-01">게시판</a><a class="o" href="#C-01">AI 챗봇</a><a class="qtop" href="javascript:scrollTo({top:0,behavior:'smooth'})">TOP ↑</a></div>`;
+const footer = () => `<footer class="sitefoot"><img src="${IMG}logo.png" alt="Historia"><span><b>Historia</b> · 중학교 역사② 삼국 시대 원격 학습 플랫폼</span><span>원격교육론 팀 프로젝트 프로토타입</span><span class="r">개인정보처리방침 · 이용 안내</span></footer>`;
+const subPage = ({ on, img, kick, en, title, lnb, cur, body }) => `${header(on)}
+  <div class="subv"><img src="${IMG}${img}" alt=""><div class="t"><small>${kick}</small><h1><b>Historia</b> ${en}</h1></div></div>
+  <div class="subw">
+    <aside class="lnb"><div class="h">${kick}</div>${lnb.map(([t, h]) => `<a href="#${h}" class="${t === cur ? 'on' : ''}">${t}</a>`).join('')}</aside>
+    <div class="cont"><div class="ttl"><h2>${cur}</h2><div class="bc">홈 <i>›</i> ${kick} <i>›</i> <b>${cur}</b></div></div>${body}</div>
+  </div>${footer()}${qbar()}`;
 const theader = (on) => `
 <header class="hd teacher">
   <a class="logo" href="#T-01"><img src="${IMG}logo.png" alt="Historia" style="display:inline;height:26px"><span class="tbadge">교사용</span></a>
@@ -77,30 +90,85 @@ const FEATS = [
   ['03 · 팀 대항 보드게임', '실시간 수업에서 팀과 함께 굴려요', '팀 말이 주사위만큼 판 위를 달려요. 실시간 쌍방향 수업이 시작되면 열리고, 땅마다 퀴즈를 맞혀 차지해요.', ['팀 대항', '팀 마이크·채팅', '수업 시작 시 열림'], 'b02'],
   ['04 · 게시판', '인생네컷과 스토리 장면을 꾸며 올려요'.replace(' 올려요', '요'), '모은 인생네컷과 스토리 캡처를 불러와 이모지 스티커로 꾸미고, 해시태그를 달아 친구들과 나눠요.', ['인생네컷 연동', '스토리 캡처', '이모지 스티커'], 'p02']
 ];
+
+/* ---------- 알림마당 · 자료마당 · 차시별 학습 (홈페이지 디자인 하위 페이지) ---------- */
+const NOTICES = [
+  ['공지', '6차시 팀 대항 보드게임 실시간 수업 안내', '담당 교사', '2026-11-30', 128, '수업이 시작되면 보드게임이 열려요. 팀 대기실에서 준비 완료를 눌러 주세요.', '수업 공지'],
+  ['공지', '0차시 오리엔테이션 및 아바타 만들기 안내', '담당 교사', '2026-10-19', 203, '처음 로그인하면 아바타를 먼저 만들어요. 아바타는 보드게임 말로도 쓰여요.', '수업 공지'],
+  [10, '땅따먹기 관문 정복 시 인생네컷 지급', '담당 교사', '2026-11-27', 96, '관문을 정복할 때마다 포즈를 골라 인생네컷을 받을 수 있어요.', '활동 안내'],
+  [9, '역사도감에 유물·유적 항목이 추가되었어요', '운영자', '2026-11-25', 87, '광개토대왕릉비, 칠지도, 북한산 순수비를 도감에서 볼 수 있어요.', '도감 소식'],
+  [8, '주 1차시 학습 권장 및 지각 제출 기록 안내', '담당 교사', '2026-11-24', 74, '', '수업 공지'],
+  [7, '땅따먹기 순위 공개 범위 안내 (상위 5명만 공개)', '담당 교사', '2026-11-20', 65, '', '활동 안내'],
+  [6, '게시판 이용 수칙 안내', '운영자', '2026-11-18', 58, '', '게시판'],
+  [5, 'AI 챗봇 질문 예시 및 이용 방법', '운영자', '2026-11-17', 51, '', '이용 안내'],
+];
 S['H-01'] = {
-  nav: '', html: () => `${header('')}
+  nav: '', html: () => `${header('', true)}
   <section class="hero" id="hero"><div class="stick">
     <img class="poster" src="${IMG}hero-poster.jpg" alt="">
     <video id="hv" muted playsinline preload="auto"></video>
     <div class="shade"></div>
     <div class="chap"><span data-c="0">고구려의 기상</span><span data-c="1">세 나라와 가야</span><span data-c="2">선택의 순간</span><span data-c="3">시간 여행 시작</span></div>
-    <div class="hcap" data-i="0"><small>HISTORIA · 삼국 시대 시간 여행</small>1,600년 전, 이 땅에는<br>세 나라가 있었다.</div>
+    <div class="hcap" data-i="0"><small>중학교 3학년 역사② · 삼국 시대 시간 여행</small>1,600년 전, 이 땅에는<br>세 나라가 있었다.</div>
     <div class="hcap" data-i="1">고구려, 백제, 신라.<br>그리고 가야.</div>
     <div class="hcap" data-i="2">그들의 선택이<br>지금의 우리를 만들었다.</div>
     <div class="hcap" data-i="3">시간 여행자여,<br>역사를 지켜 줘.</div>
-    <div class="cta"><a class="btn" href="#H-02">여행 시작하기 →</a></div>
+    <div class="cta"><a class="btn o" href="#H-02">시간 여행 시작하기 →</a><a class="btn w" href="#A-01">0차시 · 아바타 만들기</a></div>
     <div class="hint">SCROLL<i></i></div>
     <div class="bar" id="hbar"></div>
   </div></section>
-  <section class="feat" id="feat">
-    <div class="fh"><small>HISTORIA에서 할 수 있는 것</small><h2>삼국 시대를 읽지 말고,<br>직접 겪어 보세요.</h2></div>
-    ${FEATS.map(([no, t, d, tags, clip], i) => `<div class="frow ${i % 2 ? 'rev' : ''}"><div class="fv"><video data-src="assets/clips/${clip}.mp4" poster="assets/clips/${clip}.jpg" muted loop playsinline></video></div><div class="ft"><div class="no">${no}</div><h3>${t}</h3><p>${d}</p><div class="tg">${tags.map((x) => `<span>${x}</span>`).join('')}</div></div></div>`).join('')}
-    <div class="fend"><a class="btn" href="#A-01">0차시 · 내 아바타 만들고 출발하기 →</a></div>
-  </section>`,
+  <section class="hsec today-sec">
+    <div class="tl">
+      <div class="row"><h2 class="hst">Today <b>Historia</b></h2><div class="htabs"><span class="on">이야기</span><span>활동</span><span>도감</span></div></div>
+      <div class="feat2">
+        <a class="big" href="#L-01"><img src="${IMG}hwangsan.jpg" alt=""><span class="chip">백제편 · 대화형 스토리</span><h3>황산벌의 결사대, 계백과 김유신의 마지막 결전</h3><p>660년 황산벌로 들어가 인물들의 선택을 직접 골라 보세요. 실제 역사와 다른 선택을 하면 시간 안내인이 다시 길을 알려 줘요.</p></a>
+        <div class="sm">
+          <a class="c" href="#L-02"><img src="${IMG}palace.jpg" alt=""><h4>김춘추의 외교, 나당 동맹의 시작</h4><span>학습공간 · 이야기</span></a>
+          <a class="c" href="#D-01"><img src="${IMG}stele.jpg" alt="" style="object-fit:contain;background:#f6f1e6"><h4>역사도감 · 광개토대왕릉비</h4><span>역사도감 · 유물·유적</span></a>
+        </div>
+      </div>
+    </div>
+    <aside class="hpanel">
+      <h2 class="hst"><b>Historia</b> 인물</h2>
+      <div class="who"><img src="${IMG}kimchunchu.jpg" alt="김춘추"><div><small>신라 · 태종 무열왕</small><h4>김춘추</h4><q>"그대라면 이 나라를 지키기 위해 누구와 손을 잡겠는가?"</q></div></div>
+      <p class="more">대화형 스토리에서 김춘추에게 직접 답해 보세요.<br>고른 답에 따라 다음 장면이 달라져요.</p>
+      <a class="btn line-w" href="#L-01">이야기 고르기 →</a>
+    </aside>
+  </section>
+  <section class="hsec val-sec">
+    <img class="hside l" src="${IMG}crown.jpg" alt=""><img class="hside r" src="${IMG}chiljido.jpg" alt="">
+    <div class="bigw"><span>삼</span><span>국</span><span>통</span><span>일</span></div>
+    <p class="vsub">고구려 · 백제 · 신라, 세 나라의 선택을 따라가며 통일의 과정을 스스로 정리하는 역사 수업</p>
+    <div class="stats">
+      <div><b>6<small>차시</small></b><p>삼국 시대 학습</p><span>0차시 오리엔테이션 별도</span></div>
+      <div><b>3<small>국</small></b><p>고구려 · 백제 · 신라</p><span>나라 하나를 골라 끝까지</span></div>
+      <div><b>660<small>년</small></b><p>백제 멸망</p><span>황산벌 전투 이야기</span></div>
+      <div><b>676<small>년</small></b><p>삼국 통일 완성</p><span>나당 전쟁 마무리</span></div>
+    </div>
+  </section>
+  <section class="hsec air-sec">
+    <div class="row"><h2 class="hst"><b>Historia</b> On Air</h2><div class="links"><span>기능 영상</span><span>·</span><span>마우스를 올리면 재생돼요</span></div></div>
+    <div class="cards">${FEATS.map(([no, t, d, tags, clip]) => `<div class="k"><b>${no.split(' · ')[1]}</b><div class="th"><video data-src="assets/clips/${clip}.mp4" poster="assets/clips/${clip}.jpg" muted loop playsinline></video><span class="pl">▶</span></div><p>${t}</p><small>${d}</small></div>`).join('')}</div>
+  </section>
+  <section class="split">
+    <div class="a"><img src="${IMG}cut2.jpg" alt=""><h4>관문마다 받은 인생네컷으로<br>나만의 역사 앨범을 만들어 보세요.</h4><a class="btn2" href="#P-01">게시판 바로가기</a></div>
+    <div class="b"><h4>궁금한 역사, AI 챗봇에게 물어보세요.</h4><div class="in"><span>예) 나당 동맹은 왜 맺어졌나요?</span><a href="#C-01">질문하기</a></div></div>
+  </section>
+  <section class="hsec nt-sec">
+    <div class="row"><h2 class="hst"><b>Historia</b> Notice</h2><div class="ntabs"><span class="on">전체</span><span>수업</span><span>활동</span><span>도감</span></div></div>
+    <div class="ngrid">${NOTICES.slice(0, 4).map(([n, t, w, d, , desc, cat]) => `<a href="#N-01"><b>${t}</b><p>${desc}</p><span>${cat} · ${d}</span></a>`).join('')}</div>
+    <h2 class="hst sm2"><b>Historia</b> Service</h2>
+    <div class="svc">
+      <div class="open"><img src="${IMG}palace.jpg" alt=""><h4>학습공간</h4><ul><li><a href="#H-02">오늘의 학습 안내</a></li><li><a href="#L-01">이야기 고르기</a></li><li><a href="#W-01">차시별 학습</a></li><li><a href="#L-02">대화형 스토리</a></li><li><a href="#R-01">자기성찰 작성</a></li><li><a href="#A-01">내 아바타 꾸미기</a></li></ul></div>
+      ${[['M-01', 'gwanggaeto', '땅따먹기'], ['B-00', 'hwangsan', '보드게임'], ['D-01', 'stele', '역사도감'], ['P-01', 'cut2', '게시판'], ['C-01', 'guide', 'AI챗봇']].map(([h, im, t]) => `<a class="v" href="#${h}"><img src="${IMG}${im}.jpg" alt=""><span>${t}</span></a>`).join('')}
+    </div>
+  </section>
+  ${footer()}${qbar()}
+</section>`,
   init() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.add('in'); const vd = e.target.querySelector('video'); if (vd && !CAP) { if (!vd.src) vd.src = vd.dataset.src; vd.play().catch(() => {}); } }), { threshold: .25 });
-    $$('.frow').forEach((r) => io.observe(r));
-    if (qp('f') != null) { $$('.frow').forEach((r) => r.classList.add('in')); setTimeout(() => { $('#feat').scrollIntoView(); }, 50); }
+    $$('.cards .k').forEach((k) => { const vd = k.querySelector('video'); k.onmouseenter = () => { if (CAP) return; if (!vd.src) vd.src = vd.dataset.src; vd.play().catch(() => {}); k.classList.add('play'); }; k.onmouseleave = () => { vd.pause(); k.classList.remove('play'); }; });
+    $$('.hsec').forEach((r) => io.observe(r));
     const v = $('#hv'), hero = $('#hero');
     // 영상 전체를 Blob으로 받아 두면 서버가 Range 요청을 지원하지 않아도 스크롤 탐색이 부드러워요
     fetch('assets/hero-720.mp4').then((r) => r.ok ? r : fetch('../assets/hero-720.mp4')).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = 'assets/hero-720.mp4'; });
@@ -901,6 +969,31 @@ S['T-03'] = {
         <div style="display:flex;gap:10px;margin-top:14px"><button class="btn line" style="flex:1">임시 저장</button><button class="btn" style="flex:1">피드백 보내기</button></div>
       </div>
     </div></div>`
+};
+
+
+S['N-01'] = {
+  html: () => subPage({ on: 'notice', img: 'stele.jpg', kick: '알림마당', en: 'Notice', cur: '공지사항',
+    lnb: [['공지사항', 'N-01'], ['게시판', 'P-01'], ['AI 챗봇', 'C-01']],
+    body: `<div class="srch"><div class="cnt">전체 <b>${NOTICES.length}</b>건</div><div class="f"><span>제목 ▾</span><input placeholder="검색어를 입력하세요" id="nq"><button class="b" id="nb">검색</button></div></div>
+    <table class="bl"><thead><tr><th style="width:80px">번호</th><th>제목</th><th style="width:110px">작성자</th><th style="width:120px">등록일</th><th style="width:70px">조회</th></tr></thead><tbody id="nt">${NOTICES.map(([n, t, w, d, v]) => `<tr><td>${n === '공지' ? '<span class="ntag">공지</span>' : n}</td><td class="l">${t}</td><td>${w}</td><td>${d}</td><td>${v}</td></tr>`).join('')}</tbody></table>
+    <div class="pg"><span>«</span><span>‹</span><span class="on">1</span><span>›</span><span>»</span></div>` }),
+  init() { const go = () => { const q = $('#nq').value.trim(); $$('#nt tr').forEach((tr) => { tr.style.display = !q || tr.textContent.includes(q) ? '' : 'none'; }); }; $('#nb').onclick = go; $('#nq').onkeydown = (e) => { if (e.key === 'Enter') go(); }; }
+};
+const RES = [['avm_g_knit', '0차시', '', '히스토리아 이용 안내서', '0차시 · 아바타 만들기'], ['gwanggaeto', '1차시', '', '1차시 학습 안내서', '삼국과 가야의 형성'], ['geunchogo', '2차시', '', '2차시 학습 안내서', '중앙 집권 체제의 정비'], ['bukhansan', '3차시', '', '3차시 학습 안내서', '백제·고구려의 세력 확대'], ['crown', '4차시', '', '4차시 학습 안내서', '새로운 강자 신라'], ['yeongaesomun', '5차시', '', '5차시 학습 안내서', '수·당과 고구려'], ['hwangsan', '6차시', '', '6차시 학습 안내서', '삼국 통일의 과정'], ['cut2', '활동', 'o', '팀 대항 보드게임 규칙', '6차시 실시간 수업용']];
+S['K-01'] = {
+  html: () => subPage({ on: 'res', img: 'chiljido.jpg', kick: '자료마당', en: 'Library', cur: '학습자료',
+    lnb: [['학습자료', 'K-01'], ['역사도감', 'D-01'], ['차시별 학습', 'W-01']],
+    body: `<div class="info">히스토리아에서는 학습자 여러분이 삼국 시대 학습을 스스로 정리하는 데 도움이 되도록 차시별 학습 자료를 제공하고 있습니다.</div>
+    <div class="books">${RES.map(([im, tag, c, t, d]) => `<div class="bk"><div class="cv"><img src="${IMG}${im}.jpg" alt=""><em class="${c}">${tag}</em></div><p>${t}</p><div class="m"><span>${d}</span><a class="pdf" href="#K-01" onclick="alert('PDF 자료는 준비 중이에요.');return false">PDF 보기</a></div></div>`).join('')}</div>` })
+};
+const WST = { '완료': 'd', '지각 제출': 'r', '오늘 · 실시간': 'i' };
+S['W-01'] = {
+  html: () => subPage({ on: 'learn', img: 'palace.jpg', kick: '학습공간', en: 'Learning', cur: '차시별 학습',
+    lnb: [['오늘의 학습', 'H-02'], ['차시별 학습', 'W-01'], ['이야기 고르기', 'L-01'], ['자기성찰', 'R-01'], ['내 아바타', 'A-01']],
+    body: `<div class="info">주 1차시 학습을 권장합니다. 지난 차시도 학습할 수 있으며, 기간이 지난 뒤 제출하면 지각 제출로 기록됩니다.<br>6차시 팀 대항 보드게임은 교사가 정한 시각에 모든 팀이 함께 시작합니다.</div>
+    <div class="srch"><div class="cnt">전체 <b>${WEEKS.length}</b>개 차시</div></div>
+    <table class="bl"><thead><tr><th style="width:90px">차시</th><th>학습 내용</th><th style="width:110px">권장 날짜</th><th style="width:130px">상태</th><th style="width:130px">바로가기</th></tr></thead><tbody>${WEEKS.map(([n, t, d, st]) => `<tr><td>${n}</td><td class="l">${t}</td><td>${d}</td><td><span class="sb ${WST[st] || 'w'}">${st}</span></td><td><a class="go" href="#${n === '0차시' ? 'A-01' : n === '6차시' ? 'H-02' : 'L-01'}">${n === '6차시' ? '오늘의 학습' : '다시 보기'} →</a></td></tr>`).join('')}</tbody></table>` })
 };
 
 /* ---------- 라우터 ---------- */

@@ -34,11 +34,11 @@ window.SITE_CONTENT = {
     title: '어디로 떠나 볼까요?',
     lead: '대화하고, 정복하고, 겨루며 삼국 시대를 배워요.',
     cards: [
-      { title: '학습공간', desc: '역사 인물과 대화하며 선택해요', href: '#', img: 'assets/thumb-learn.jpg' },
-      { title: '땅따먹기', desc: '퀴즈로 지역을 정복해 삼국을 통일해요', href: '#', img: 'assets/thumb-map.jpg' },
-      { title: '보드게임', desc: '팀 대항 삼국 부루마블', href: '#', img: 'assets/thumb-board.jpg' },
-      { title: '게시판', desc: '인생네컷과 학습 후기를 나눠요', href: '#', img: 'assets/thumb-board-feed.jpg' },
-      { title: '도감', desc: '인물·사건·유물을 다시 살펴봐요', href: '#', img: 'assets/thumb-dex.jpg' },
+      { title: '학습공간', desc: '역사 인물과 대화하며 선택해요', href: 'prototype/index.html#L-01', img: 'assets/thumb-learn.jpg' },
+      { title: '땅따먹기', desc: '퀴즈로 지역을 정복해 삼국을 통일해요', href: 'prototype/index.html#M-01', img: 'assets/thumb-map.jpg' },
+      { title: '보드게임', desc: '팀 대항 삼국 부루마블', href: 'prototype/index.html#B-00', img: 'assets/thumb-board.jpg' },
+      { title: '게시판', desc: '인생네컷과 학습 후기를 나눠요', href: 'prototype/index.html#P-01', img: 'assets/thumb-board-feed.jpg' },
+      { title: '역사도감', desc: '인물·사건·유물을 다시 살펴봐요', href: 'prototype/index.html#D-01', img: 'assets/thumb-dex.jpg' },
     ],
   },
 
